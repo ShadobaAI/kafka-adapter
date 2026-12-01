@@ -523,6 +523,8 @@
           <segments>Список.Filter</segments>
         </dataPath>
         <titleLocation>None</titleLocation>
+        <excludedCommands>SetPresentation</excludedCommands>
+        <excludedCommands>UserSettingItemProperties</excludedCommands>
         <autoCommandBar>
           <name>СписокОтборКоманднаяПанель</name>
           <id>204</id>
