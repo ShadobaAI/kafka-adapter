@@ -557,6 +557,9 @@
             <autoMaxHeight>true</autoMaxHeight>
             <wrap>true</wrap>
             <choiceButton>true</choiceButton>
+            <choiceButtonPicture xsi:type="core:PictureRef">
+              <picture>StdPicture.DataSearch</picture>
+            </choiceButtonPicture>
             <chooseType>true</chooseType>
             <typeDomainEnabled>true</typeDomainEnabled>
             <textEdit>true</textEdit>
@@ -568,7 +571,7 @@
           <id>212</id>
           <title>
             <key>ru</key>
-            <value>Отбор регистрации</value>
+            <value>Отбор</value>
           </title>
           <visible>true</visible>
           <enabled>true</enabled>
@@ -603,12 +606,12 @@
               <event>StartChoice</event>
               <name>ОбъектыМетаданныхВыражениеОтбораРегистрацииНачалоВыбора</name>
             </handlers>
-            <autoMaxWidth>true</autoMaxWidth>
+            <maxWidth>15</maxWidth>
             <autoMaxHeight>true</autoMaxHeight>
             <wrap>true</wrap>
             <choiceButton>true</choiceButton>
             <choiceButtonPicture xsi:type="core:PictureRef">
-              <picture>StdPicture.DataCompositionFilter</picture>
+              <picture>StdPicture.Parameters</picture>
             </choiceButtonPicture>
             <chooseType>true</chooseType>
             <typeDomainEnabled>true</typeDomainEnabled>
