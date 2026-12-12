@@ -3,7 +3,6 @@
   const button = document.querySelector(".portal-drawer");
   const drawer = document.getElementById("__drawer");
   const desktop = matchMedia("(min-width: 76.25em)");
-  const homepage = document.querySelector(".portal-hero");
   const base = document.querySelector(".portal-brand").pathname;
 
   // Material navigates one branch at a time in the mobile drawer.
@@ -17,7 +16,7 @@
   if (panel && button && drawer) {
     panel.id = "portal-tree";
     button.setAttribute("aria-controls", panel.id);
-    let collapsed = homepage ? true : stored("collapsed");
+    let collapsed = stored("collapsed");
     const branches = Array.from(panel.querySelectorAll(".md-nav__item--nested > input"));
     branches.forEach((input) => {
       const label = document.getElementById(input.id + "_label");
@@ -56,7 +55,7 @@
     button.addEventListener("click", () => {
       if (desktop.matches) {
         collapsed = !collapsed;
-        if (!homepage) stored("collapsed", collapsed);
+        stored("collapsed", collapsed);
       } else {
         drawer.click();
       }
