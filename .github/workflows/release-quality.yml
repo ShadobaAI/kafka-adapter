@@ -2,26 +2,20 @@ name: Release / Quality
 
 on:
   workflow_call:
+    inputs:
+      build_result:
+        type: string
+        required: true
     outputs:
       test_report_url:
-        description: Published release reports root URL
+        description: Verified unified report URL
         value: ${{ jobs.publish_reports.outputs.test_report_url }}
-      allure_ui_report_url:
-        description: Published Allure UI test report URL
-        value: ${{ jobs.publish_reports.outputs.allure_ui_report_url }}
-      allure_unit_report_url:
-        description: Published Allure unit test report URL
-        value: ${{ jobs.publish_reports.outputs.allure_unit_report_url }}
-      sonar_report_url:
-        description: Published SonarQube static report URL
-        value: ${{ jobs.publish_reports.outputs.sonar_report_url }}
-      sonar_dashboard_url:
-        description: SonarQube dashboard URL
-        value: ${{ jobs.sonar.outputs.sonar_dashboard_url }}
     secrets:
       REPORTS_TOKEN:
         required: true
       SONAR_TOKEN:
+        required: true
+      SONAR_HOST_URL:
         required: true
 
 env:
@@ -30,6 +24,7 @@ env:
 
 jobs:
   prepare:
+    if: inputs.build_result == 'success'
     name: Prepare test infobase and UI groups
     runs-on: ubuntu-latest
     permissions:
@@ -245,6 +240,10 @@ jobs:
           overwrite: true
 
   unit:
+    permissions:
+      contents: read
+      actions: read
+      packages: read
     name: Unit
     needs: prepare
     runs-on: ubuntu-latest
@@ -259,6 +258,10 @@ jobs:
           result-id: ${{ github.run_attempt }}-unit
 
   ui:
+    permissions:
+      contents: read
+      actions: read
+      packages: read
     name: UI / ${{ matrix.group }}
     needs: unit
     if: needs.unit.result == 'success'
@@ -277,7 +280,7 @@ jobs:
           result-id: ${{ needs.unit.outputs.attempt }}-ui-${{ strategy.job-index }}
 
   reports:
-    name: Collect release test reports
+    name: Collect tests and coverage
     needs: [prepare, unit, ui]
     if: always() && needs.unit.result != 'skipped'
     runs-on: ubuntu-latest
@@ -285,17 +288,17 @@ jobs:
       contents: read
       actions: read
     outputs:
-      unit_report_id: ${{ steps.unit_report.outputs.artifact-id }}
-      ui_report_id: ${{ steps.ui_report.outputs.artifact-id }}
+      tests_id: ${{ steps.tests.outputs.artifact-id }}
       coverage_id: ${{ steps.coverage.outputs.artifact-id }}
     env:
-      UNIT_DIR: ${{ format('assets/results/test-results-{0}-unit', needs.unit.outputs.attempt) }}
       RELEASE_TAG: ${{ github.event.release.tag_name }}
-      RELEASE_NAME: ${{ github.event.release.name }}
+      SONAR_BRANCH_NAME: ${{ github.event.release.target_commitish }}
       EDT_VERSION: ${{ needs.prepare.outputs.edt_version }}
       REPORT_RUN_STARTED_AT: ${{ needs.prepare.outputs.started_at }}
       YAXUNIT_VERSION: ${{ needs.prepare.outputs.yaxunit_version }}
       VANESSA_AUTOMATION_VERSION: ${{ needs.prepare.outputs.vanessa_version }}
+      UI_GROUPS: ${{ needs.unit.outputs.ui_groups }}
+      TEST_ATTEMPT: ${{ needs.unit.outputs.attempt }}
     steps:
       - uses: actions/checkout@v4
 
@@ -303,78 +306,30 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           pattern: test-results-${{ needs.unit.outputs.attempt }}-*
-          path: ${{ env.ASSETS_DIR }}/downloads
+          path: assets/downloads
 
-      - name: Select results from the latest execution of each test job
+      - name: Select current executions and prepare public Allure data
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          mkdir -p "${ASSETS_DIR}/results"
-          if (( GITHUB_RUN_ATTEMPT > 1 )); then
-            gh api --paginate --slurp "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/jobs?filter=all&per_page=100" \
-              > "$RUNNER_TEMP/job-pages.json"
-            # Reused jobs can get a new ID while keeping their original execution timestamps.
-            jq -r '
-              [.[].jobs[]] | group_by(.name)[]
-              | max_by([.run_attempt, .id]) as $latest
-              | if $latest.started_at != null and $latest.completed_at != null then
-                  map(select(
-                    .started_at == $latest.started_at and
-                    .completed_at == $latest.completed_at and
-                    .conclusion == $latest.conclusion
-                  )) | min_by([.run_attempt, .id])
-                else
-                  $latest
-                end
-              | .id
-            ' "$RUNNER_TEMP/job-pages.json" > "$RUNNER_TEMP/current-jobs"
-          fi
-          shopt -s nullglob
-          for bundle in "${ASSETS_DIR}"/downloads/test-results-*; do
-            if (( GITHUB_RUN_ATTEMPT > 1 )) && ! grep -Fxq -f "$bundle/check-run-id" "$RUNNER_TEMP/current-jobs"; then
-              echo "::warning::Skipping superseded test results: ${bundle##*/}"
-              continue
-            fi
-            mv "$bundle" "${ASSETS_DIR}/results/"
-          done
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs?filter=all&per_page=100" > "$RUNNER_TEMP/jobs.json"
+          python3 -B .github/scripts/quality_report.py collect \
+            --inputs assets/downloads --jobs "$RUNNER_TEMP/jobs.json" --out assets/tests --xml assets/coverage
 
-      - name: Check coverage artifacts from successful suites
-        if: always()
-        env:
-          UNIT_RESULT: ${{ needs.unit.result }}
-          UI_RESULT: ${{ needs.ui.result }}
-          UI_GROUPS: ${{ needs.unit.outputs.ui_groups }}
-          TEST_ATTEMPT: ${{ needs.unit.outputs.attempt }}
-        run: |
-          expected=()
-          if [[ "$UNIT_RESULT" == success ]]; then expected+=("$UNIT_DIR"); fi
-          if [[ "$UI_RESULT" == success ]]; then
-            count="$(jq length <<< "$UI_GROUPS")"
-            for ((i=0; i<count; i++)); do
-              expected+=("${ASSETS_DIR}/results/test-results-${TEST_ATTEMPT}-ui-${i}")
-            done
-          fi
-          for dir in "${expected[@]}"; do
-            test -s "$dir/coverage/genericCoverage.xml"
-          done
+      - name: Preserve available test data
+        id: tests
+        if: always() && hashFiles('assets/tests/tests.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: quality-tests
+          path: assets/tests
+          if-no-files-found: error
+          overwrite: true
 
-      - name: Collect validated coverage XMLs
-        if: always()
-        run: |
-          mkdir -p "${ASSETS_DIR}/coverage"
-          if [[ -f "$UNIT_DIR/coverage/genericCoverage.xml" ]]; then
-            cp "$UNIT_DIR/coverage/genericCoverage.xml" "${ASSETS_DIR}/coverage/${UNIT_DIR##*/}.xml"
-          fi
-          shopt -s nullglob
-          ui_coverage=("${ASSETS_DIR}"/results/test-results-*-ui-*/coverage/genericCoverage.xml)
-          if (( ${#ui_coverage[@]} )); then
-            python3 .github/scripts/validate_coverage_report.py "${ui_coverage[@]}"
-            for xml in "${ui_coverage[@]}"; do
-              job_dir="${xml%/coverage/genericCoverage.xml}"
-              cp "$xml" "${ASSETS_DIR}/coverage/${job_dir##*/}.xml"
-            done
-          fi
+      - name: Validate combined UI coverage
+        if: always() && hashFiles('assets/coverage/*-ui-*.xml') != ''
+        run: python3 .github/scripts/validate_coverage_report.py assets/coverage/*-ui-*.xml
 
       - name: Upload SonarQube coverage inputs
         id: coverage
@@ -382,51 +337,33 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: sonar-coverage-inputs
-          path: ${{ env.ASSETS_DIR }}/coverage
+          path: assets/coverage
           if-no-files-found: error
           overwrite: true
-
-      - name: Build and upload Allure Unit
-        id: unit_report
-        if: always()
-        uses: ./.github/actions/release-allure-report
-        with:
-          suite: unit
-
-      - name: Build and upload Allure UI
-        id: ui_report
-        if: always() && needs.ui.result != 'skipped'
-        uses: ./.github/actions/release-allure-report
-        with:
-          suite: ui
-          ui-groups: ${{ needs.unit.outputs.ui_groups }}
-
-      - name: Require Allure artifacts for successful test suites
-        if: >-
-          always() && (
-            (needs.unit.result == 'success' && steps.unit_report.outputs.artifact-id == '') ||
-            (needs.ui.result == 'success' && steps.ui_report.outputs.artifact-id == ''))
-        run: |
-          echo "::error::A successful test suite has no published Allure artifact."
-          exit 1
 
   sonar:
     name: SonarQube
     needs: reports
-    if: always() && needs.reports.result != 'skipped'
+    if: always() && needs.reports.outputs.coverage_id != ''
     uses: ./.github/workflows/release-sonar.yml
     with:
       coverage_id: ${{ needs.reports.outputs.coverage_id }}
-    secrets: inherit
+    secrets:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+      SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
 
   publish_reports:
-    name: Publish release reports
-    needs: [prepare, reports, sonar]
-    if: always() && needs.prepare.result != 'skipped'
+    name: Publish quality report
+    needs: [prepare, unit, ui, reports, sonar]
+    if: always()
     uses: ./.github/workflows/release-publish-reports.yml
     with:
-      unit_report_id: ${{ needs.reports.outputs.unit_report_id }}
-      ui_report_id: ${{ needs.reports.outputs.ui_report_id }}
-      sonar_report_id: ${{ needs.sonar.outputs.sonar_report_id }}
-      sonar_dashboard_url: ${{ needs.sonar.outputs.sonar_dashboard_url }}
-    secrets: inherit
+      tests_id: ${{ needs.reports.outputs.tests_id }}
+      coverage_id: ${{ needs.reports.outputs.coverage_id }}
+      sonar_id: ${{ needs.sonar.outputs.sonar_report_id }}
+      stages: >-
+        {"CF-XML":"${{ inputs.build_result }}","Подготовка":"${{ needs.prepare.result }}",
+        "Unit":"${{ needs.unit.result }}","UI":"${{ needs.ui.result }}",
+        "Сбор результатов":"${{ needs.reports.result }}","SonarQube":"${{ needs.sonar.result }}"}
+    secrets:
+      REPORTS_TOKEN: ${{ secrets.REPORTS_TOKEN }}

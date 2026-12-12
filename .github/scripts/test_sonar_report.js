@@ -1,73 +1,53 @@
+const test = require("node:test");
 const assert = require("node:assert/strict");
+const vm = require("node:vm");
 const fs = require("node:fs");
 const path = require("node:path");
-const test = require("node:test");
-const vm = require("node:vm");
 
 const source = fs.readFileSync(path.join(__dirname, "sonar-report-template/assets/app.js"), "utf8");
-const bootstrap = source.indexOf("\ninitHeader();");
-assert.ok(bootstrap >= 0);
+const ctx = vm.createContext({URLSearchParams});
+const run = js => vm.runInContext(js, ctx);
+run(source);
+run(`
+  params={}; section="overview"; files=[]; tests=[]; rules={};
+  data={ci:"https://github.com/x/y/actions/runs/12", revision:"a".repeat(40), stages:{},
+        run:12, attempt:2, environment:{}, metrics:{}, lines:{unit:0,ui:0,both:0,miss:0},
+        diagnostics:["Нет данных"], sources:[], issues:[], artifacts:{}, tests:[]};
+`);
 
-function reportContext(report = {}) {
-  const context = vm.createContext({ window: { __SONAR_REPORT__: report } });
-  // Загрузка функций отчёта без DOM и запуска интерфейса.
-  vm.runInContext(source.slice(0, bootstrap), context);
-  return context;
-}
-
-test("missing metrics stay unknown and do not change folder coverage", () => {
-  const context = reportContext();
-  vm.runInContext(`
-    const missing = [null, undefined, "", "  "];
-    if (!missing.every(value => parseNumeric(value) === null)) throw Error("missing number");
-    if (projectMeasureNumber("new_violations") !== null) throw Error("missing project metric");
-    const accumulator = weightedMetricAccumulator();
-    addWeightedMetric(accumulator, 80, 10);
-    addWeightedMetric(accumulator, fileMeasureNumber(new Map(), "coverage"), 10);
-    if (accumulator.weightedSum / accumulator.weight !== 80) throw Error("missing file diluted coverage");
-  `, context);
+test("missing metrics and failed sources are never reported as zero or passed",()=>{
+  assert.equal(run("pct(null)"),"—");
+  assert.equal(run("pct(0)"),"0 %");
+  assert.equal(run("ratio(0,0)"),null);
+  assert.match(run("overview()"),/Проверить результаты/);
+  assert.match(run("codeQuality()"),/Анализ недоступен/);
+  assert.doesNotMatch(run("coverageView()"),/NaN|Infinity|undefined/);
+  assert.match(run("diagnostics()"),/Нет данных/);
 });
 
-test("real zero metrics remain zero", () => {
-  const context = reportContext({ raw: { project_measures: { measures: [{ metric: "new_violations", value: "0" }] } } });
-  assert.equal(vm.runInContext('projectMeasureNumber("new_violations")', context), 0);
-  assert.equal(vm.runInContext('fileMeasureNumber(new Map([["coverage", {value: "0"}]]), "coverage")', context), 0);
-  assert.equal(vm.runInContext('parseNumeric("12.5")', context), 12.5);
-  assert.equal(vm.runInContext('parseNumeric("invalid")', context), null);
+test("Russian search, identifiers and safe anchors",()=>{
+  assert.ok(run('testMatch({name:"Отчёт",id:"uuid-2"},"отчет UUID-2")'));
+  assert.equal(run('url("tests",{id:"a#b & c",q:null})'),"#tests?id=a%23b+%26+c");
+  assert.equal(run('sourceUrl("src/Модуль.bsl",27)'),"https://github.com/x/y/blob/"+"a".repeat(40)+"/src/%D0%9C%D0%BE%D0%B4%D1%83%D0%BB%D1%8C.bsl#L27");
+  assert.equal(run('JSON.stringify(ranges([2,4,5,6,9]))'),"[[2,2],[4,6],[9,9]]");
 });
 
-test("specific analysis card shows resolved baseline version and date", () => {
-  const context = reportContext();
-  const html = vm.runInContext(`renderProjectCard(
-    {version: "next", leakPeriodDate: "2025-01-01"}, "",
-    {mode: "specific_analysis", parameter: "baseline-uuid"},
-    {baseline: {version: "stable", date: "2026-02-03", qualityGateStatus: "OK"}}
-  )`, context);
-  assert.ok(html.includes("stable"));
-  assert.ok(!html.includes("baseline-uuid"));
-  assert.ok(html.includes(vm.runInContext('formatDateTime("2026-02-03")', context)));
-  assert.ok(!html.includes(vm.runInContext('formatDateTime("2025-01-01")', context)));
+test("failed steps show a safe trace, nested steps and missing attachments",()=>{
+  const text = run('steps([{status:"failed",trace:"<script>",steps:[{name:"click",attachments:[{missing:true}]}]}],{})');
+  assert.match(text,/open/);
+  assert.match(text,/&lt;script&gt;/);
+  assert.match(text,/click/);
+  assert.match(text,/Вложение отсутствует/);
 });
 
-test("unresolved period parameters are not presented as baseline versions", () => {
-  const context = reportContext();
-  for (const mode of ["specific_analysis", "number_of_days", "date"]) {
-    context.period = { mode, parameter: "unresolved-parameter" };
-    assert.ok(!vm.runInContext('renderProjectCard({}, "", period, {})', context).includes("unresolved-parameter"));
-  }
-  assert.ok(vm.runInContext('renderProjectCard({}, "", {mode: "previous_version", parameter: "stable"}, {})', context).includes("stable"));
-});
-
-test("issues belong to files and folders for project keys containing colons", () => {
-  for (const project of ["kafka-adapter", "kafka-adapter:prerelease", "kafka-adapter:feature:2Freport", "kafka-adapter::sha256:" + "a".repeat(64)]) {
-    const context = reportContext({ meta: { project } });
-    context.issue = { component: project + ":modules/example.txt", severity: "MAJOR" };
-    vm.runInContext(`
-      const file = "modules/example.txt";
-      const stats = fileIssueStats([issue], [issue]).get(file);
-      if (stats?.total !== 1 || stats?.new !== 1) throw Error("issue counts");
-      if (issuesByFile([issue]).get(file)?.length !== 1) throw Error("file issues");
-      if (issuesByFolder([issue]).get("modules")?.length !== 1) throw Error("folder issues");
-    `, context);
-  }
+test("findings and hotspots have separate details, locations and rule descriptions",()=>{
+  run(`data.analysis={};data.issues=[
+      {type:"BUG",status:"OPEN",severity:"BLOCKER",message:"Ошибка",rule:"r",key:"A",path:"src/1.bsl",line:2},
+      {type:"HOTSPOT",status:"TO_REVIEW",severity:"HIGH",message:"Риск",key:"B",path:"src/2.bsl",line:7}];
+      rules={r:{name:"Правило",description:"Описание"}};section="quality";`);
+  assert.match(run('codeQuality()'),/issue=A/);
+  assert.doesNotMatch(run('codeQuality()'),/issue=B/);
+  assert.match(run('issueView("A")'),/Описание/);
+  assert.match(run('issueView("A")'),/1\.bsl#L2/);
+  assert.match(run('params={view:"hotspots"};codeQuality()'),/issue=B/);
 });

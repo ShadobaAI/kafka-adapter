@@ -13,6 +13,12 @@
 
 [Внедрение и настройка](https://shadobaai.github.io/kafka-adapter/user/) · [Справочник API](https://shadobaai.github.io/kafka-adapter/user/development/api/) · [Примеры](https://shadobaai.github.io/kafka-adapter/user/examples/) · [Эксплуатация](https://shadobaai.github.io/kafka-adapter/user/operations/)
 
+## Качество релиза
+
+[Открыть последний отчёт](https://shadobaai.github.io/kafka-adapter-tests-reports/latest/) · [Как читать результаты и собрать отчёт локально](docs/project/release-ci.md#ci-reports)
+
+Для конкретной версии используйте ссылку в [описании релиза](https://github.com/ShadobaAI/kafka-adapter/releases). В отчёте указаны проверенная ревизия, результаты модульных и интерфейсных тестов, замечания, покрытие по объектам и ограничения проверки. Отсутствующие проверки отображаются в диагностике.
+
 ## Быстрый старт
 
 1. Скачайте файл поставки и подключите адаптер как расширение или встройте в основную конфигурацию. [Релизы](https://github.com/ShadobaAI/kafka-adapter/releases) · [Установка и подключение](https://shadobaai.github.io/kafka-adapter/user/installation/)
