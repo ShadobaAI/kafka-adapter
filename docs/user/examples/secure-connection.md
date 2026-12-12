@@ -5,15 +5,15 @@ tags:
 
 # Защищённое подключение { #secure-connection }
 
-Примеры параметров подключения для защищённых кластеров Kafka. Все параметры задаются в справочнике **[Брокеры](../configuration/brokers.md)**, табличная часть **Параметры подключения**.
+В [карточке брокера](../configuration/brokers.md#connection-parameters) откройте **Параметры подключения**. Выберите пример для протокола вашего порта. Если сомневаетесь, сверьте [назначение ключей SASL и TLS](../configuration/librdkafka.md#security).
 
 ## SASL/PLAIN
 
-Простой механизм имя+пароль. Для передачи имени и пароля по TLS используйте `SASL_SSL` с механизмом `PLAIN`.
+Для передачи имени и пароля по TLS выберите `sasl_ssl` и механизм `PLAIN`.
 
 | Ключ | Значение | Режим пароля |
 |------|----------|:---:|
-| `security.protocol` | `SASL_SSL` | |
+| `security.protocol` | `sasl_ssl` | |
 | `sasl.mechanism` | `PLAIN` | |
 | `sasl.username` | `<имя пользователя>` | |
 | `sasl.password` | `<пароль>` | :material-check: |
@@ -26,7 +26,7 @@ tags:
 
 | Ключ | Значение | Режим пароля |
 |------|----------|:---:|
-| `security.protocol` | `SASL_SSL` | |
+| `security.protocol` | `sasl_ssl` | |
 | `sasl.mechanism` | `SCRAM-SHA-512` | |
 | `sasl.username` | `<имя пользователя>` | |
 | `sasl.password` | `<пароль>` | :material-check: |
@@ -37,7 +37,7 @@ tags:
 
 | Ключ | Значение | Режим пароля |
 |------|----------|:---:|
-| `security.protocol` | `SSL` | |
+| `security.protocol` | `ssl` | |
 | `ssl.ca.location` | `/etc/kafka/certs/ca.pem` | |
 | `ssl.certificate.location` | `/etc/kafka/certs/client.pem` | |
 | `ssl.key.location` | `/etc/kafka/certs/client.key` | |
@@ -52,13 +52,10 @@ tags:
 ## Общие рекомендации
 
 !!! tip "Включайте «Режим пароля»"
-    Для всех полей с секретными значениями (`sasl.password`, `ssl.key.password`, токены) включайте **Режим пароля** чтобы значение маскировалось при показе формы.
-
-!!! info "Полный список параметров librdkafka"
-    [CONFIGURATION.md — librdkafka](https://github.com/confluentinc/librdkafka/blob/master/CONFIGURATION.md)
+    Для `sasl.password` и `ssl.key.password` используйте **Режим пароля** в 1С. Флаг доступен для ключей строкового типа из общего макета. Он скрывает значение в форме. Не вводите рабочие пароли в учебную форму и не передавайте их в журналах диагностики.
 
 !!! warning "Диагностика"
-    При проблемах с подключением проверяйте **логи внешней компоненты** — путь задаётся в **Kafka / Администрирование / Логирование**, поле **Каталог**. Там будут детальные сообщения librdkafka о рукопожатии TLS, SASL и т.п.
+    Если соединение не устанавливается, проверьте [сертификаты и имя узла](../configuration/librdkafka.md#tls). Для разбора рукопожатия TLS и входа SASL [временно включите диагностику](../configuration/librdkafka.md#check) на стенде.
 
 ## Смотрите также
 
