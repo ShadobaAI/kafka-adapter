@@ -1,0 +1,303 @@
+/* Дополнительные состояния управляемых форм. Размеры в пикселях при масштабе 100%. */
+:root:not([data-theme=slate]) {
+  --surface: #fff; --ink: #292929; --muted: #767d91; --line: #b1b1b1;
+  --field: white; --soft: #f1f1f1; --accent: #064dc6; --green: #008748; --selection: #fff2bf;
+}
+#preview [hidden] { display: none !important; }
+.preview-button[aria-pressed=true] {
+  background: linear-gradient(#ccc, #eee);
+  box-shadow: inset 0 1px 3px #0003;
+}
+[data-theme=slate] .preview-button[aria-pressed=true] { border-color: var(--accent); background: #394567; }
+.preview-disabled, .inactive { opacity: .53; }
+.preview-adornment, button:not(:disabled), .preview-group summary { cursor: pointer; }
+.preview-dialog.question { max-width: min(94vw, 430px); padding: 16px; color: var(--ink); background: var(--surface); }
+.preview-dialog.question .preview-commands { margin: 14px 0 0; justify-content: flex-end; }
+.question select { padding: .3em; margin-right: .8em; }
+
+:is(.admin,.dispatcher) .preview-inline-row { display: flex; width: auto; padding-block: 0; }
+:is(.admin,.dispatcher) .preview-inline-row > .preview-field { width: auto; margin: 0; }
+:is(.admin,.dispatcher) .preview-group { padding: 0; }
+:is(.admin,.dispatcher) .preview-control input { min-width: 0; }
+:is(.admin,.dispatcher) .preview-field { margin-bottom: 8px; }
+:is(.admin,.dispatcher) .preview-field:has(.preview-number) .preview-control { flex: 0 0 130px; }
+:is(.admin,.dispatcher) input.preview-number { text-align: right; width: 3em; }
+:is(.admin,.dispatcher) .preview-field:has(:disabled) { opacity: .62; }
+:is(.admin,.dispatcher) .preview-label { font: inherit; }
+.admin #preview { min-width: 585px; padding-bottom: 6px; }
+.admin .page-caption { font-size: 21px; line-height: 26px; color: var(--muted); margin: 2px 0 10px; }
+.admin .preview-pages { position: relative; }
+.admin .preview-tabs { min-height: 26px; border: 0; gap: 12px; margin: 0 0 18px; align-items: center; }
+.admin .preview-tab, .admin .main .preview-button, .admin [data-command="Расписание"] {
+  display: inline-flex; height: auto; min-height: 17px; align-items: center; font: inherit;
+  color: var(--accent); border: none; box-shadow: none; text-decoration: underline;
+  border-radius: 0; padding: 0; background: none; margin: 0;
+}
+.admin .preview-tab:hover, .admin .main .preview-button:hover, .admin [data-command="Расписание"]:hover {
+  background: var(--soft); color: var(--accent);
+}
+.admin .preview-tab[aria-selected=true] { background: #fbee9b; color: #054998; font-size: 14px; }
+.admin .preview-tabs :is(:nth-child(2),:nth-child(3))::before,
+.admin .main :is([data-command="Фоновые задания"], [data-command="Регламентное задание"])::before,
+.admin .power button::before, :where(.admin .jobs) button.preview-button:not([data-command="Еще"])::before,
+.admin :is(.scheduled,.queues) [data-command="Использовать"]::before {
+  content: ""; height: 15px; width: 16px; flex-shrink: 0; margin-right: 4px;
+  background: url(references/admin.png) -88px -80px;
+}
+.admin .preview-tabs :nth-child(3)::before, .admin .main [data-command="Регламентное задание"]::before {
+  background-position: -228px -80px;
+}
+.admin #preview:not(.blocked) .preview-tabs :nth-child(2)::before, .admin #preview:not(.blocked) .main [data-command="Фоновые задания"]::before {
+  background: url(references/admin-logging.png) -99px -94px;
+}
+.admin #preview.scheduled-on .preview-tabs :nth-child(3)::before, .admin #preview.scheduled-on .main [data-command="Регламентное задание"]::before {
+  background: url(references/admin-logging.png) -279px -94px;
+}
+.admin .power { position: absolute; top: 36px; right: 0; }
+.admin .power [data-command] { margin: 0; padding-left: 7px; }
+.admin .power [data-command="Выключить подсистему"]::before { background-position: -1474px -80px; }
+.admin .power [data-command="Включить подсистему"]::before { background: url(references/admin-off.png) -785px -101px; }
+.admin [role=tabpanel] { min-height: 0; padding: 0; border: 0; }
+.admin details, .admin .main { margin-bottom: 0; }
+.admin details + details { margin-top: 16px; }
+.admin .preview-group summary, .dispatcher .preview-group summary { font-size: 14px; color: var(--green); margin: 0 0 4px; }
+.admin details > :not(summary) { padding: 0 0 0 8px; border-left: 2px solid #00984b; margin: 0; }
+.admin .main details .preview-commands { gap: 0 12px; margin: 0; }
+.admin .main .preview-commands ~ .preview-commands { padding-top: 9px; }
+.admin .main .command-pair { display: grid; grid-template-columns: max-content auto; gap: 0 10px; justify-items: start; }
+.admin .main details:nth-child(4) .command-pair { grid-template-columns: 220px auto; }
+.admin .main .preview-label-text {
+  margin: 0; font: normal 12px/16px Arial, sans-serif; color: var(--muted); padding-top: 6px;
+}
+.admin .main details:nth-child(2) .preview-label-text { text-align: center; width: 327px; padding-top: 0; }
+.admin .main .preview-field { margin: 0; min-height: 23px; }
+.admin .main .preview-control { border: 0; background: none; }
+.admin .main .preview-control input { padding: 0; color: var(--ink); }
+.admin .main .preview-label { width: 125px; }
+.admin .main .preview-field + .preview-field { padding-top: 5px; }
+.admin .jobs { padding-left: 9px; border-left: 2px solid #00984b; }
+.admin .jobs .preview-commands { margin: 0 0 9px; }
+.admin .jobs .preview-table-frame { height: 453px; border-bottom: 1px solid var(--line); }
+.admin .jobs table { min-width: 800px; height: auto; }
+.admin .jobs col:first-child { width: 40%; }
+.admin .jobs col:nth-child(2), .admin .jobs col:nth-child(3) { width: 16.5%; }
+.admin .jobs col:nth-child(4) { width: 11.6%; }
+.admin .jobs td { height: 27px; padding-block: 3px; cursor: pointer; }
+.admin .jobs td:first-child { position: relative; padding-left: calc(52px + 18px * var(--level)); }
+.admin .jobs td:first-child::before {
+  content: ""; position: absolute; inset: 6px auto auto calc(28px + 18px * var(--level));
+  width: 14px; height: 14px; border: 1px solid #7eac75; border-radius: 50%; background: #71ce74;
+}
+.admin .jobs .finished td { color: var(--muted); }
+.admin .jobs .finished td:first-child::before { background: transparent; border-color: #7093bb; }
+.admin .jobs .disclosure { position: absolute; left: calc(10px + 18px * var(--level)); top: 7px; }
+.admin .jobs .preview-commands:last-child { justify-content: flex-end; margin: 9px 0 0; }
+.admin .jobs .preview-field { margin: 0 0 0 6px; }
+.admin .jobs .preview-field .preview-control, .dispatcher .preview-field:has(.preview-number) .preview-control { flex: 0 0 52px; }
+.admin .jobs .preview-label { display: none; }
+.admin .jobs .preview-commands .preview-button::before { margin-left: -5px; }
+.admin .jobs .preview-commands [data-command="Запустить"]::before { background: url(references/admin-jobs.png) -31px -151px; }
+.admin .jobs .preview-commands [data-command="Перезапустить"]::before { background: url(references/admin-jobs.png) -178px -151px; }
+.admin .jobs .preview-commands [data-command="Заблокировать"]::before { background: url(references/admin-jobs.png) -359px -151px; }
+.admin .jobs .preview-commands [data-command="Потоковый режим"]::before { background: url(references/admin-jobs.png) -542px -151px; }
+.admin .jobs .preview-commands [data-command="Обновить"]::before { background: url(references/admin-jobs.png) -879px -775px; }
+.admin .jobs .preview-commands [data-command="Автообновление"]::before { background: url(references/admin-jobs.png) -1032px -775px; margin-left: -5px; }
+.admin .scheduled > .preview-field, .admin .scheduled > .preview-commands:nth-child(4) {
+  border-left: 2px solid #00984b; padding-left: 9px; padding-bottom: 8px; margin: 0;
+}
+.admin .scheduled > .preview-field .preview-label, .plan-label { width: 95px; }
+.admin .scheduled .preview-commands:nth-child(4) { padding-bottom: 0; }
+.admin .scheduled .preview-commands:nth-child(4) .plan-label { margin-right: 5px; }
+.admin .scheduled details > .preview-field + .preview-field { padding-top: 8px; }
+.admin .scheduled details > .preview-field:has(input.preview-number) .preview-label { width: 204px; }
+.admin .scheduled .preview-inline-row { padding-top: 8px; }
+.admin .scheduled .preview-inline-row .preview-control { flex-basis: 167px; }
+.admin .scheduled .preview-field:has(textarea) { display: block; padding-top: 7px; }
+.admin .scheduled .preview-control:has(textarea) { height: 73px; }
+.admin .scheduled [data-command="Использовать"]::before { background: url(references/admin-scheduled.png) -17px -159px; }
+.admin .queues [data-command="Использовать"]::before { background: url(references/admin-queues.png) -23px -629px; }
+.admin .preview-group h2 { font-size: 14px; line-height: 19px; margin: 0; padding: 7px 0 3px; color: var(--green); }
+.admin .queues details .policy { padding-inline: 8px; width: max-content; }
+.admin .policy .preview-label-text { margin: 0; padding: 0 4px 0 8px; font: 13px/16px Arial, sans-serif; background: #fff8df; color: #333; }
+.admin .policy .preview-label-text:first-child { text-decoration: underline; }
+.admin .queues .preview-inline-row + *, .admin .queues section > .preview-field + .preview-field { margin-top: 7px; }
+.admin .queues section .preview-field { margin-bottom: 0; }
+.admin .queues details > section { padding-left: 8px; }
+.admin .queues section .preview-inline-row { align-items: center; }
+.admin .queues section .preview-inline-row > .preview-field { margin-top: 0; }
+.admin .queues section .preview-inline-row > .preview-field { flex: 0 0 248px; }
+.admin .queues section .preview-label { flex: 0 0 113px; }
+.admin .queues details:last-child section:last-child .preview-label { flex-basis: 69px; }
+.admin .queues details:last-child section:nth-last-child(2) .preview-label { flex-basis: 98px; }
+.admin .queues details .preview-commands { margin-bottom: 0; }
+
+.admin .queues details:last-child[open] section { display: inline-block; vertical-align: top; width: 238px; }
+.admin .queues details:last-child[open] section:last-child { width: 298px; padding-left: 0; }
+.admin .queues details:last-child section:last-child { border: none; padding-left: 0; }
+.admin .queues details:last-child section:last-child .preview-label { width: 69px; }
+.admin .queues details:last-child section:last-child .preview-control { flex-basis: 214px; }
+.admin .queues details:last-child section:nth-last-child(2) .preview-label { width: 98px; }
+.admin .queues details:last-child .preview-control { flex-basis: 115px; }
+.admin .queues details:last-child section:last-child input { width: 178px; }
+.admin .logging > section { margin-top: 10px; }
+.admin .logging details > .preview-field + .preview-field { padding-top: 8px; }
+.admin .logging details .preview-label { width: 53px; }
+.admin .logging section .preview-label { flex: 0 0 85px; }
+.admin .logging .preview-control:has([aria-invalid=true]) { border-color: #cf3030; }
+.admin .logging section section { display: inline-block; vertical-align: top; min-width: 152px; }
+.admin .logging section section h2 { font-size: 16px; }
+.admin .logging .preview-check { width: 138px; margin-bottom: 8px; }
+.admin .logging .preview-check input { margin-left: auto; }
+.admin .logging .preview-check .preview-switch { width: 34px; height: 17px; }
+.admin .logging .preview-switch:checked { background: #009846; }
+.admin .logging .preview-switch::before { width: 17px; height: 17px; top: -1px; left: -1px; }
+.admin .logging .preview-switch:checked::before { left: 16px; }
+.admin .logging .preview-adornment[aria-label$="КнопкаВыбора"] { font-size: 13px; background: var(--field); }
+.admin .main .preview-group summary { font-size: 15px; }
+.admin .main .preview-label-text { font-size: 12.6px; }
+.admin .scheduled details:first-of-type { margin-top: 16px; }
+.admin .jobs .preview-commands [data-command="Разблокировать"]::before { background: url(references/admin-logging.png) -99px -94px; }
+[data-theme=slate] .admin .policy .preview-label-text { color: var(--ink); background: var(--soft); }
+
+@media (max-width: 765px) {
+  .admin .power { position: static; margin-top: -6px; }
+  .admin .main .command-pair { grid-template-columns: 240px minmax(0, 1fr); }
+  .admin .jobs .preview-commands:first-child { gap: 0; }
+}
+@media (max-width: 600px) {
+  .admin #preview { min-width: 560px; }
+  .admin .preview-tabs { gap: 9px; }
+  .admin .jobs .preview-table-frame { height: auto; }
+  .admin #preview:has(.jobs:not([hidden])) { min-width: 840px; }
+}
+.menu .preview-title, .filter .preview-title, .history #preview > h1 { display: none; }
+.dispatcher #preview { min-width: 478px; max-width: 541px; margin: auto; padding: 9px 13px 10px; }
+.dispatcher .preview-title { margin-bottom: 10px; }
+.dispatcher .preview-title::before, .dispatcher .preview-title::after { background-image: url(references/dispatcher.png); }
+.dispatcher .preview-title::before { width: 23px; background-position: -12px -9px; }
+.dispatcher .preview-title::after { width: 108px; background-position: -417px -9px; }
+.dispatcher #preview > .preview-field .preview-control { flex: 1; }
+.dispatcher .preview-inline-row { gap: 12px; }
+.dispatcher details { margin: 0; }
+.dispatcher details .preview-field { flex: none; }
+.dispatcher details .preview-field .preview-label { width: auto; }
+.dispatcher details .preview-field .preview-number { width: 20px; }
+.menu #preview { display: grid; grid-template-columns: 25% 35% 40%; padding: 10px 6px; min-width: 715px; }
+.menu .preview-group { padding: 0; }
+.menu .preview-group h2 { font-size: 16px; font-weight: normal; color: var(--green); }
+.menu .preview-label-text { color: inherit; margin: 26px 0 8px; }
+.menu .preview-commands { flex-direction: column; align-items: flex-start; padding-left: 20px; }
+.menu .preview-button {
+  background: none; color: var(--ink); margin: 0; padding: 3px 2px; height: auto;
+  font: inherit; white-space: normal; text-align: left; border: 0; box-shadow: none;
+}
+.menu .preview-button:hover, .menu .preview-button:focus { background: var(--selection); text-decoration: underline; }
+.filter #preview { min-width: 465px; padding: 6px; }
+.filter .preview-table-frame { min-height: 103px; margin-bottom: 8px; border-bottom: 1px solid var(--line); }
+.filter .preview-table col:first-child { width: 37px; }
+.filter th:first-child { font-size: 0; }
+.filter td { padding-inline: 8px; }
+.filter .condition { display: grid; grid-template-columns: 50% 33% 17%; padding-left: 34px; align-items: center; }
+.filter select { background: transparent; border: none; font: inherit; color: inherit; }
+.filter select:not(:hover,:focus) { appearance: none; }
+.filter .inactive-rule { opacity: .6; }
+.filter .preview-commands:last-child { justify-content: flex-end; }
+.queue #preview, .incoming #preview { padding-bottom: 6px; }
+.queue .preview-commands > .preview-menu, .history .preview-commands > .preview-menu { margin-left: auto; }
+.queue .preview-commands > .preview-menu { flex-shrink: 0; }
+.queue .preview-popup .preview-button, .history .preview-popup .preview-button {
+  margin: 0; padding: 4px 15px 4px 28px; height: 30px; text-align: left;
+  min-width: 0; text-overflow: ellipsis; white-space: nowrap; overflow: hidden;
+  font: inherit; display: block; position: relative; max-width: 270px;
+}
+.queue .preview-popup .preview-button::before, .history .preview-popup .preview-button::before {
+  content: ""; width: 17px; height: 16px; position: absolute; left: 6px; top: 7px; margin: 0;
+}
+.queue .preview-popup .preview-button[data-command="Удалить сообщения"]::before { background: url(references/queue-delete.png) -339px -202px; }
+.queue .preview-popup .preview-button[data-command="Обновить"]::before { background: url(references/queue-delete.png) -339px -165px; }
+.queue .preview-popup .preview-button[data-command="Открыть"]::before { background: url(references/queue-delete.png) -339px -53px; }
+.queue .preview-popup .preview-popup { left: auto; right: 100%; }
+.queue .preview-popup .preview-button:is(:focus,:hover,[aria-expanded=true]), .history .preview-popup .target-command,
+.history .preview-popup .preview-button:is(:focus,:hover) { background: #ffda3d; color: #242424; }
+.queue #preview.menu-open { min-height: 395px; }
+.queue .preview-popup .preview-popup .preview-button { text-align: center; padding-inline: 8px; min-width: 210px; }
+.queue .preview-popup .preview-popup .preview-button::before { display: none; }
+.queue .preview-popup .preview-popup .preview-button[data-command="Отфильтрованные"]:not(:hover,:focus) { background: var(--selection); }
+.queue.delete #preview { min-height: 396px; }
+.queue tr[hidden] { display: none; }
+.incoming col:nth-child(5) { width: 167px; }
+.incoming col:nth-child(8) { width: 119px; }
+.incoming .preview-table { width: 1695px; }
+.history #preview { min-width: 0; min-height: 386px; padding: 6px; }
+.history #preview:not(.result) { width: min(100%, 370px); margin-inline: auto; }
+.history #preview:not(.result) .preview-menu { margin-left: 0; }
+.history #preview:not(.result) .preview-popup { left: 0; right: auto; max-width: calc(100vw - 14px); }
+.history .preview-popup .preview-button:first-child { font-weight: 600; }
+.history .preview-popup .preview-button { width: 340px; max-width: calc(100vw - 24px); }
+.history .preview-popup .preview-button::before { background: url(references/history.png) -29px var(--icon-y); }
+.history .preview-popup .preview-button:first-child { --icon-y: -53px; }
+.history .preview-popup .preview-button:nth-child(2) { --icon-y: -90px; }
+.history .preview-popup .preview-button:nth-child(3) { --icon-y: -128px; }
+.history .preview-popup .preview-button:nth-child(4) { --icon-y: -165px; }
+.history .preview-popup .preview-button:nth-child(5) { --icon-y: -203px; }
+.history .preview-popup .preview-button:nth-child(6) { --icon-y: -241px; }
+.history .preview-popup .preview-button:nth-child(7) { --icon-y: -278px; }
+.history .preview-popup .preview-button:nth-child(8) { --icon-y: -316px; }
+.history .preview-popup .target-command { --icon-y: -353px; }
+.history .preview-popup .preview-button:nth-child(10) { --icon-y: -391px; }
+.history .preview-popup .preview-button:nth-child(11) { --icon-y: -428px; }
+.history .preview-popup .preview-button:nth-child(2)::after { content: 'Ctrl+S'; float: right; color: var(--muted); }
+.history .preview-popup .preview-button:last-child::after { content: 'F1'; float: right; color: var(--muted); }
+.history #preview.result { min-width: 535px; max-width: 950px; margin-inline: auto; }
+.history .preview-title::before { background: url(references/dispatcher.png) -12px -9px; width: 23px; }
+.history .preview-title::after { display: none; }
+.history .close-result { margin-left: auto; font-size: 22px; border: 0; color: var(--muted); background: transparent; }
+.history .preview-table { min-width: 872px; }
+.history .preview-table-frame { min-height: 277px; }
+.history col:first-child { width: 163px; }
+.history col:nth-child(4) { width: 106px; }
+.history td { cursor: pointer; }
+.history td:first-child::before {
+  content: ""; display: inline-block; width: 16px; height: 10px; margin-right: 6px;
+  background: url(references/history-result.png) -89px -270px;
+}
+@media (max-width: 700px) {
+  .queue #preview { min-width: 0; }
+  .queue .preview-title, .queue #preview > .preview-commands { width: 100%; }
+  .queue .preview-table-frame { overflow-x: auto; }
+  .queue .preview-title::before, .queue .preview-title::after { display: none; }
+  .queue .preview-commands { flex-wrap: wrap; row-gap: 5px; }
+  .queue .preview-commands > .preview-button { margin-left: 0; font-size: 12px; }
+  .queue .preview-commands > .preview-button::before { display: none; }
+  .queue .preview-popup .preview-popup { top: 100%; right: 0; z-index: 25; }
+  .queue #preview.menu-open { min-height: 432px; }
+  .menu #preview { min-width: 0; grid-template-columns: 1fr; gap: 14px; }
+  .menu .preview-group h2, .menu .preview-group .preview-commands { margin-bottom: 3px; }
+  .menu .preview-label-text { margin-top: 8px; }
+}
+[data-theme=slate] .admin .preview-tab { background: transparent; color: var(--accent); }
+[data-theme=slate] .admin .preview-tab[aria-selected=true] { color: #fff; background: #455888; }
+[data-theme=slate] .admin .preview-tab:hover { background: var(--selection); }
+[data-theme=slate] .admin .preview-tab::before,
+[data-theme=slate] .history td:first-child::before { filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen; }
+[data-theme=slate] .admin .main .preview-button, [data-theme=slate] .admin .scheduled [data-command="Расписание"] {
+  color: var(--accent); background: transparent;
+}
+[data-theme=slate] .admin .main .preview-label-text { color: var(--muted); }
+[data-theme=slate] .admin .queues .policy .preview-label-text { background: var(--soft); color: var(--ink); }
+[data-theme=slate] .admin .logging .preview-adornment[aria-label$="КнопкаВыбора"] { filter: none; mix-blend-mode: normal; }
+[data-theme=slate] .admin .logging .preview-switch:checked { background: #24af78; }
+[data-theme=slate] .admin .logging .preview-switch:not(:checked) { background: var(--line); }
+[data-theme=slate] .history .preview-popup .target-command,
+[data-theme=slate] .queue .preview-popup .preview-button[aria-expanded=true] { background: #465586; color: var(--ink); }
+[data-theme=slate] .admin .inactive { opacity: .7; }
+#preview:empty::after { content: "Загрузка формы… Если форма не открылась, нажмите «Сбросить»."; color: var(--muted); }
+.form-hint {
+  position: fixed; z-index: 100; max-width: min(320px, calc(100vw - 20px));
+  top: 0; left: 0; padding: 7px 10px; font: 13px/1.38 Arial, sans-serif;
+  color: #fff; background: #222b46; border: 1px solid #536287;
+  border-radius: 6px; box-shadow: 0 3px 12px #11182730;
+  pointer-events: none; overflow-wrap: anywhere;
+}
+[data-theme=slate] .form-hint { color: #10172a; background: #e3e9ff; border-color: #b6c4f6; }
+@media print { .form-hint { display: none; } }

@@ -549,13 +549,72 @@
               <event>StartChoice</event>
               <name>ОбъектыМетаданныхТипОбъектНачалоВыбора</name>
             </handlers>
+            <handlers>
+              <event>TextEditEnd</event>
+              <name>ОбъектыМетаданныхТипОбъектОкончаниеВводаТекста</name>
+            </handlers>
             <maxWidth>15</maxWidth>
             <autoMaxHeight>true</autoMaxHeight>
             <wrap>true</wrap>
             <choiceButton>true</choiceButton>
+            <choiceButtonPicture xsi:type="core:PictureRef">
+              <picture>StdPicture.DataSearch</picture>
+            </choiceButtonPicture>
             <chooseType>true</chooseType>
             <typeDomainEnabled>true</typeDomainEnabled>
             <textEdit>true</textEdit>
+            <textSize>Normal</textSize>
+          </extInfo>
+        </items>
+        <items xsi:type="form:FormField">
+          <name>ОбъектыМетаданныхВыражениеОтбораРегистрации</name>
+          <id>212</id>
+          <title>
+            <key>ru</key>
+            <value>Отбор</value>
+          </title>
+          <visible>true</visible>
+          <enabled>true</enabled>
+          <userVisible>
+            <common>true</common>
+          </userVisible>
+          <dataPath xsi:type="form:DataPath">
+            <segments>Объект.ОбъектыМетаданных.ВыражениеОтбораРегистрации</segments>
+          </dataPath>
+          <extendedTooltip>
+            <name>ОбъектыМетаданныхВыражениеОтбораРегистрацииРасширеннаяПодсказка</name>
+            <id>214</id>
+            <type>Label</type>
+            <autoMaxWidth>true</autoMaxWidth>
+            <autoMaxHeight>true</autoMaxHeight>
+            <extInfo xsi:type="form:LabelDecorationExtInfo">
+              <horizontalAlign>Left</horizontalAlign>
+            </extInfo>
+          </extendedTooltip>
+          <contextMenu>
+            <name>ОбъектыМетаданныхВыражениеОтбораРегистрацииКонтекстноеМеню</name>
+            <id>213</id>
+            <autoFill>true</autoFill>
+          </contextMenu>
+          <type>InputField</type>
+          <editMode>Auto</editMode>
+          <showInHeader>true</showInHeader>
+          <headerHorizontalAlign>Left</headerHorizontalAlign>
+          <showInFooter>true</showInFooter>
+          <extInfo xsi:type="form:InputFieldExtInfo">
+            <handlers>
+              <event>StartChoice</event>
+              <name>ОбъектыМетаданныхВыражениеОтбораРегистрацииНачалоВыбора</name>
+            </handlers>
+            <maxWidth>15</maxWidth>
+            <autoMaxHeight>true</autoMaxHeight>
+            <wrap>true</wrap>
+            <choiceButton>true</choiceButton>
+            <choiceButtonPicture xsi:type="core:PictureRef">
+              <picture>StdPicture.Parameters</picture>
+            </choiceButtonPicture>
+            <chooseType>true</chooseType>
+            <typeDomainEnabled>true</typeDomainEnabled>
             <textSize>Normal</textSize>
           </extInfo>
         </items>
@@ -2280,6 +2339,27 @@
         </edit>
       </columns>
     </additionalColumns>
+    <additionalColumns>
+      <tablePath xsi:type="form:DataPath">
+        <segments>Объект.ОбъектыМетаданных</segments>
+      </tablePath>
+      <columns>
+        <name>НТипОбъект</name>
+        <id>12</id>
+        <valueType>
+          <types>String</types>
+          <stringQualifiers>
+            <length>430</length>
+          </stringQualifiers>
+        </valueType>
+        <view>
+          <common>true</common>
+        </view>
+        <edit>
+          <common>true</common>
+        </edit>
+      </columns>
+    </additionalColumns>
   </attributes>
   <attributes>
     <name>СвойстваLibrdKafka</name>
@@ -2303,6 +2383,21 @@
       <value>Правила обработки данных</value>
     </title>
     <id>6</id>
+    <valueType/>
+    <view>
+      <common>true</common>
+    </view>
+    <edit>
+      <common>true</common>
+    </edit>
+  </attributes>
+  <attributes>
+    <name>ОтборыРегистрации</name>
+    <title>
+      <key>ru</key>
+      <value>Отборы регистрации</value>
+    </title>
+    <id>11</id>
     <valueType/>
     <view>
       <common>true</common>
@@ -2447,6 +2542,10 @@
     <handlers>
       <event>OnReadAtServer</event>
       <name>ПриЧтенииНаСервере</name>
+    </handlers>
+    <handlers>
+      <event>BeforeWriteAtServer</event>
+      <name>ПередЗаписьюНаСервере</name>
     </handlers>
   </extInfo>
 </form:Form>

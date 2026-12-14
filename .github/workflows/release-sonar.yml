@@ -9,11 +9,8 @@ on:
         type: string
     outputs:
       sonar_report_id:
-        description: Uploaded SonarQube static report artifact ID
+        description: Validated SonarQube data artifact ID
         value: ${{ jobs.sonar.outputs.sonar_report_id }}
-      sonar_dashboard_url:
-        description: SonarQube dashboard URL
-        value: ${{ jobs.sonar.outputs.sonar_dashboard_url }}
     secrets:
       SONAR_TOKEN:
         required: true
@@ -32,7 +29,6 @@ jobs:
       run:
         shell: bash
     outputs:
-      sonar_dashboard_url: ${{ steps.sonar_report.outputs.dashboard_url }}
       sonar_report_id: ${{ steps.upload.outputs.artifact-id }}
     permissions:
       contents: read
@@ -87,7 +83,6 @@ jobs:
           if (( ${#coverage_reports[@]} == 0 )); then
             echo "status=skipped" >> "$GITHUB_OUTPUT"
             echo "skip_reason=No test job produced coverage XML" >> "$GITHUB_OUTPUT"
-            echo "dashboard_url=${SONAR_DASHBOARD_URL}" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           if [ ! -d src ]; then
@@ -113,6 +108,7 @@ jobs:
             "-Dsonar.token=${SONAR_TOKEN}"
           )
 
+          test -n "$SONAR_PROJECT_KEY"
           rm -rf .scannerwork
           mkdir -p .scannerwork
           set +e
@@ -147,13 +143,6 @@ jobs:
           rc=$?
           set -e
 
-          if [ -f .scannerwork/report-task.txt ]; then
-            dashboard_url="$(sed -n 's/^dashboardUrl=//p' .scannerwork/report-task.txt)"
-            if [ -n "${dashboard_url}" ]; then
-              echo "dashboard_url=${dashboard_url}" >> "$GITHUB_OUTPUT"
-            fi
-          fi
-
           if [ "$rc" -eq 0 ]; then
             echo "status=success" >> "$GITHUB_OUTPUT"
           else
@@ -162,11 +151,11 @@ jobs:
             exit "$rc"
           fi
 
-      - name: Generate SonarQube static report
+      - name: Export metrics for this analysis
         id: sonar_report
         if: always() && steps.sonar_scan.outputs.status == 'success'
         env:
-          SONAR_SCAN_DASHBOARD_URL: ${{ steps.sonar_scan.outputs.dashboard_url }}
+          SONARQUBE_TOKEN: ${{ secrets.SONAR_TOKEN }}
         run: |
           if [ -z "${SONAR_TOKEN}" ]; then
             echo "SonarQube token is not configured; static report cannot be generated."
@@ -194,59 +183,42 @@ jobs:
             echo "SonarQube task metadata is missing; static report cannot be generated."
             exit 1
           fi
-          ce_task_url="$(sed -n 's/^ceTaskUrl=//p' .scannerwork/report-task.txt)"
-          if [ -z "${ce_task_url}" ]; then
-            echo "SonarQube task URL is missing; static report cannot be generated."
+          task_key="$(sed -n 's/^projectKey=//p' .scannerwork/report-task.txt)"
+          task_id="$(sed -n 's/^ceTaskId=//p' .scannerwork/report-task.txt)"
+          if [[ "$task_key" != "$SONAR_PROJECT_KEY" || ! "$task_id" =~ ^[a-zA-Z0-9_-]+$ ]]; then
+            echo "::error::Unexpected SonarQube project or task"
             exit 1
           fi
           for attempt in $(seq 1 120); do
-            ce_status="$(curl -fsS --connect-timeout 5 --max-time 15 -u "${SONAR_TOKEN}:" "${ce_task_url}" \
-              | python3 -c 'import json,sys; print(json.load(sys.stdin).get("task", {}).get("status", ""))')"
-            case "${ce_status}" in
+            task="$(curl -fsS --connect-timeout 5 --max-time 15 -u "$SONAR_TOKEN:" "$sonar_api/api/ce/task?id=$task_id")"
+            ce_status="$(python3 -c 'import json,sys; print(json.load(sys.stdin)["task"]["status"])' <<< "$task")"
+            case "$ce_status" in
               SUCCESS)
+                analysis="$(python3 -c 'import json,sys; t=json.load(sys.stdin)["task"]; print(t["analysisId"] if t["componentKey"]==sys.argv[1] else "")' "$SONAR_PROJECT_KEY" <<< "$task")"
+                test -n "$analysis"
                 break
                 ;;
-              FAILED|CANCELED)
-                echo "SonarQube background task finished with status: ${ce_status}"
-                exit 1
-                ;;
               PENDING|IN_PROGRESS)
+                sleep 2
                 ;;
               *)
-                echo "Unexpected SonarQube background task status: ${ce_status}"
+                echo "::error::Analysis did not complete successfully"
                 exit 1
                 ;;
             esac
-            if [ "$attempt" -eq 120 ]; then
-              echo "Timed out waiting for SonarQube background task: ${ce_task_url}"
-              exit 1
-            fi
-            sleep 2
           done
+          test -n "${analysis:-}"
+          mkdir "$RUNNER_TEMP/sonar-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          python3 -B .github/scripts/sonar_static_report.py \
+            --url "$SONAR_HOST_URL" --project "$SONAR_PROJECT_KEY" --analysis "$analysis" \
+            --coverage-id "${{ inputs.coverage_id }}" --out "$RUNNER_TEMP/sonar-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/sonar.json"
 
-          rm -rf "${ASSETS_DIR}/sonar"
-          python3 .github/scripts/sonar_static_report.py \
-            --url "${SONAR_HOST_URL}" \
-            --project "${SONAR_PROJECT_KEY}" \
-            --language bsl \
-            --out "${ASSETS_DIR}/sonar" \
-            --token "${SONAR_TOKEN}"
-
-          dashboard_url="${SONAR_SCAN_DASHBOARD_URL}"
-          if [ -z "${dashboard_url}" ] && [ -n "${SONAR_HOST_URL}" ]; then
-            dashboard_url="${SONAR_DASHBOARD_URL}"
-          fi
-          echo "dashboard_url=${dashboard_url}" >> "$GITHUB_OUTPUT"
-          test -f "${ASSETS_DIR}/sonar/index.html"
-          echo "generated=true" >> "$GITHUB_OUTPUT"
-
-      - name: Upload SonarQube static report
+      - name: Upload available analysis data
         id: upload
-        if: always() && steps.sonar_report.outputs.generated == 'true'
+        if: always() && steps.sonar_scan.outputs.status == 'success'
         uses: actions/upload-artifact@v4
         with:
-          name: sonar-static-report
-          path: ${{ env.ASSETS_DIR }}/sonar
+          name: sonar-data
+          path: ${{ runner.temp }}/sonar-${{ github.run_id }}-${{ github.run_attempt }}/sonar.json
           if-no-files-found: error
           overwrite: true
-

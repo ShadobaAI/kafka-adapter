@@ -21,6 +21,7 @@ runs:
         CHECK_RUN_ID: ${{ job.check_run_id }}
       run: |
         mkdir -p "${ASSETS_DIR}/${SUITE}"
+        printf '{"run":"%s","attempt":"%s","revision":"%s"}\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_SHA" > "${ASSETS_DIR}/${SUITE}/run.json"
         echo "$CHECK_RUN_ID" > "${ASSETS_DIR}/${SUITE}/check-run-id"
         printf '%s %s (attempt %s)\n' "$SUITE" "$FEATURE_GROUP" "$GITHUB_RUN_ATTEMPT" > "${ASSETS_DIR}/${SUITE}/runner.log"
 
@@ -92,6 +93,7 @@ runs:
           ${{ env.ASSETS_DIR }}/${{ inputs.suite }}/*.log
           ${{ env.ASSETS_DIR }}/${{ inputs.suite }}/exit-code.txt
           ${{ env.ASSETS_DIR }}/${{ inputs.suite }}/check-run-id
+          ${{ env.ASSETS_DIR }}/${{ inputs.suite }}/run.json
           ${{ env.ASSETS_DIR }}/${{ inputs.suite }}/genericCoverage.xml
           ${{ env.ASSETS_DIR }}/${{ inputs.suite }}/coverage/genericCoverage.xml
         include-hidden-files: true

@@ -584,7 +584,7 @@
               <id>228</id>
               <title>
                 <key>ru</key>
-                <value>Дата GMT</value>
+                <value>Дата</value>
               </title>
               <visible>true</visible>
               <enabled>true</enabled>
@@ -1196,7 +1196,7 @@
             <id>244</id>
             <title>
               <key>ru</key>
-              <value>Дата GMT</value>
+              <value>Дата</value>
             </title>
             <visible>true</visible>
             <enabled>true</enabled>

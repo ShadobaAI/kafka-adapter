@@ -1,101 +1,97 @@
 ---
 hide:
-  - navigation
   - toc
+description: Двусторонний обмен между 1С и Apache Kafka. Установка расширения, примеры правил и диагностика очередей.
 ---
 
 <div class="portal-hero" markdown="1">
 
 <div class="portal-hero-copy" markdown="1">
 
-# Обмен между 1С и Kafka { #kafka-adapter }
+# Обмен между 1С и Apache Kafka { #kafka-adapter }
 
-<p class="portal-lead">Адаптер публикует изменения из 1С и передаёт сообщения Kafka прикладным обработчикам. Состояние обмена хранится в очередях 1С.</p>
+Передавайте данные о товарах в интернет-магазин и принимайте заказы в 1С. Подсистема отправляет и получает сообщения в фоне, ведёт очереди и показывает, где остановился обмен.
 
 <div class="portal-actions" markdown="1">
 
-[Настроить первый обмен](start/index.md){ .portal-button }
-[Открыть API](user/development/api.md){ .portal-button .portal-button-secondary }
+[Отправить первое сообщение](start/index.md){ .portal-button }
+[Скачать адаптер :material-download-outline:](https://github.com/ShadobaAI/kafka-adapter/releases){ .portal-button .portal-secondary }
+
+</div>
+
+[Требования](user/installation/requirements.md) · 1С 8.3.26+ · БСП 3.1.10+ · [MPL 2.0](overview/about.md#source-and-license)
+
+</div>
+
+<div class="portal-demo" markdown="1">
+
+=== "Панель 1С"
+
+    <!-- demo:admin -->
+
+=== "Подключение"
+
+    <!-- demo:broker -->
+
+=== "Задания"
+
+    <!-- demo:admin-jobs -->
 
 </div>
 
 </div>
 
-<div class="portal-flow" role="img" aria-label="Двусторонний обмен между 1С, очередями адаптера и Kafka">
-  <div class="portal-flow-node"><strong>1С</strong><span>Объекты и события</span></div>
-  <div class="portal-flow-links"><span aria-hidden="true">↔</span></div>
-  <div class="portal-flow-node"><strong>Адаптер</strong><span>Очереди и обработчики</span></div>
-  <div class="portal-flow-links"><span aria-hidden="true">↔</span></div>
-  <div class="portal-flow-node"><strong>Kafka</strong><span>Топики и сообщения</span></div>
-</div>
-
-</div>
-
-## Что вы хотите сделать? { #tasks .portal-section-title }
+## С чего начать { #tasks }
 
 <div class="portal-routes" markdown="1">
 
-<div class="portal-route" markdown="1">
+<div markdown="1">
 
-<span class="portal-route-icon" aria-hidden="true">:material-power-plug-outline:</span>
+### [Оценить внедрение](overview/index.md) { #evaluate }
 
-### Подключить адаптер { #install }
-
-Проверьте требования и выберите способ установки.
-
-[Установка и подключение](user/installation/index.md){ .portal-route-link }
+Что готово в адаптере, какие работы останутся вашей команде и как проверить результат пилота.
 
 </div>
+<div markdown="1">
 
-<div class="portal-route" markdown="1">
+### [Спроектировать обмен](overview/contract.md) { #plan }
 
-<span class="portal-route-icon" aria-hidden="true">:material-code-braces:</span>
-
-### Написать интеграцию { #integrate }
-
-Справочник обработчиков, контракты сообщений и примеры.
-
-[Разработка интеграции](user/development/index.md){ .portal-route-link }
+Выберите направление, согласуйте ключи и решите, как обрабатывать повторы и удаления.
 
 </div>
+<div markdown="1">
 
-<div class="portal-route" markdown="1">
+### [Установить адаптер](user/installation/index.md) { #install }
 
-<span class="portal-route-icon" aria-hidden="true">:material-lifebuoy:</span>
-
-### Разобрать сбой { #troubleshoot }
-
-Проверьте очереди, статусы и журнал сообщения.
-
-[Эксплуатация и диагностика](user/operations/index.md){ .portal-route-link }
+Подключите расширение или встройте подсистему. Для действующей базы есть [порядок обновления](user/installation/updating.md).
 
 </div>
+<div markdown="1">
 
-<div class="portal-route" markdown="1">
+### [Написать правило](user/development/index.md) { #integrate }
 
-<span class="portal-route-icon" aria-hidden="true">:material-source-branch:</span>
+Подберите [метод API](user/development/api.md) и проверьте отправку или загрузку на [готовых примерах](user/examples/index.md).
 
-### Изменить адаптер { #develop }
+</div>
+<div markdown="1">
 
-Подготовьте окружение и найдите исходники, тесты и правила работы.
+### [Восстановить обмен](user/operations/index.md) { #troubleshoot }
 
-[Разработка адаптера](project/index.md){ .portal-route-link }
+Найдите причину по [статусу](user/operations/statuses.md) или [тексту ошибки](user/operations/troubleshooting.md) и оцените риск дублей перед повтором.
+
+</div>
+<div markdown="1">
+
+### [Изменить адаптер](project/index.md) { #develop }
+
+Найдите ответственный модуль, подготовьте стенд и выберите проверки перед выпуском.
 
 </div>
 
 </div>
 
-## Быстрые ссылки { #quick-links .portal-section-title }
+<div class="portal-quick" id="quick-links" markdown="1">
 
-<div class="portal-quick-links" markdown="1">
-
-[Брокеры](user/configuration/brokers.md)
-[Продюсеры](user/configuration/producers.md)
-[Консьюмеры](user/configuration/consumers.md)
-[Статусы сообщений](user/operations/statuses.md)
-[Примеры](user/examples/index.md)
-[Потоки данных](overview/data-flow.md)
+[Брокеры](user/configuration/brokers.md) [Продюсеры](user/configuration/producers.md) [Консьюмеры](user/configuration/consumers.md) [Вопросы и ответы](faq/index.md) [Глоссарий](glossary.md)
 
 </div>
-
-[Частые вопросы](faq/index.md) · [Глоссарий Kafka](glossary.md) · [Возможности адаптера](overview/capabilities.md)

@@ -392,6 +392,35 @@
       <dataHistory>Use</dataHistory>
       <fullTextSearch>Use</fullTextSearch>
     </attributes>
+    <attributes uuid="52eb1cae-ab21-41d6-b26d-ee9ce7fdc429">
+      <name>НастройкиОтбораРегистрации</name>
+      <synonym>
+        <key>ru</key>
+        <value>Настройки отбора регистрации</value>
+      </synonym>
+      <type>
+        <types>ValueStorage</types>
+      </type>
+      <minValue xsi:type="core:UndefinedValue"/>
+      <maxValue xsi:type="core:UndefinedValue"/>
+      <dataHistory>Use</dataHistory>
+      <fullTextSearch>Use</fullTextSearch>
+    </attributes>
+    <attributes uuid="b4690926-e3f2-4622-a049-a4ce4bb06726">
+      <name>ВыражениеОтбораРегистрации</name>
+      <synonym>
+        <key>ru</key>
+        <value>Выражение отбора регистрации</value>
+      </synonym>
+      <type>
+        <types>String</types>
+        <stringQualifiers/>
+      </type>
+      <minValue xsi:type="core:UndefinedValue"/>
+      <maxValue xsi:type="core:UndefinedValue"/>
+      <dataHistory>Use</dataHistory>
+      <fullTextSearch>Use</fullTextSearch>
+    </attributes>
     <attributes uuid="041795be-6f14-4947-bd9e-f269c1337955">
       <name>ИмяТопика</name>
       <synonym>
@@ -591,6 +620,15 @@
     <synonym>
       <key>ru</key>
       <value>Форма выбора объекта метаданных</value>
+    </synonym>
+    <usePurposes>PersonalComputer</usePurposes>
+    <usePurposes>MobileDevice</usePurposes>
+  </forms>
+  <forms uuid="ce15b5f8-b73b-4424-a9de-631ed83cf891">
+    <name>ФормаОтбораРегистрации</name>
+    <synonym>
+      <key>ru</key>
+      <value>Форма отбора регистрации</value>
     </synonym>
     <usePurposes>PersonalComputer</usePurposes>
     <usePurposes>MobileDevice</usePurposes>

@@ -1,0 +1,111 @@
+/* Управление примером остаётся в теме портала. Форма 1С живёт внутри iframe. */
+.md-typeset .form-example {
+  margin: 1.15em 0;
+  scroll-margin-top: 6rem;
+  min-width: 0;
+}
+.md-typeset .form-viewer[open] {
+  --form-line: var(--md-default-fg-color--lightest);
+  display: flex;
+  flex-direction: column;
+  position: static;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: none;
+  border: 1px solid var(--form-line);
+  border-radius: var(--portal-radius);
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+  font: inherit;
+  font-size: .68rem;
+  overflow: hidden;
+}
+.md-typeset .form-viewer:modal {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: calc(100vw - 1.6rem);
+  height: calc(100dvh - 1.6rem);
+  max-height: none;
+  box-shadow: var(--md-shadow-z3);
+}
+.form-viewer::backdrop { background: rgb(9 12 30 / 64%); }
+html:has(.form-viewer:modal) { overflow: hidden; }
+.md-typeset .form-viewer iframe {
+  display: block;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  border: none;
+  background: var(--portal-surface);
+}
+.md-typeset .form-viewer:modal iframe { flex: 1; min-height: 0; }
+.form-tools, .form-note, .form-zoom {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .3rem;
+}
+.form-tools, .form-note {
+  padding: .36rem .55rem;
+  background: var(--portal-soft);
+  border-bottom: 1px solid var(--form-line);
+}
+.form-tools a { margin-left: auto; margin-right: .25rem; }
+.form-viewer :is(button, select) {
+  cursor: pointer;
+  padding: .2rem .42rem;
+  color: inherit;
+  font: inherit;
+  line-height: 1.4;
+  border: 1px solid var(--portal-line);
+  background: var(--md-default-bg-color);
+  border-radius: .26rem;
+  min-height: 1.6rem;
+}
+.form-viewer button:hover, .form-viewer select:hover { border-color: var(--md-accent-fg-color); }
+.form-viewer .form-expand {
+  background: var(--md-primary-fg-color);
+  color: var(--md-primary-bg-color);
+  border-color: transparent;
+  font-weight: 600;
+}
+.form-note {
+  justify-content: space-between;
+  color: var(--md-default-fg-color--light);
+  border: none;
+  border-top: 1px solid var(--form-line);
+}
+.form-zoom { display: none; }
+:modal .form-zoom { display: flex; }
+.form-zoom output { min-width: 2rem; text-align: center; }
+.form-zoom button { font-size: .8rem; min-width: 1.7rem; }
+.form-zoom button:disabled { opacity: .4; }
+.form-tip:not(:empty) { padding: .4rem .6rem; border-top: 1px solid var(--form-line); }
+@media (max-width: 34em) {
+  .form-tools select { width: 100%; }
+  .form-tools a { margin-left: 0; margin-right: auto; }
+  .md-typeset .form-viewer:modal { width: 100vw; height: 100dvh; border-radius: 0; }
+  .form-note, .form-tools { padding: .3rem; }
+}
+@media print {
+  .form-tools button, .form-tools select { display: none; }
+}
+.form-example > span { scroll-margin-top: 6rem; }
+.form-viewer select { max-width: 100%; }
+[data-md-color-scheme=slate] .form-viewer select { color-scheme: dark; }
+.form-viewer .form-tip { color: var(--portal-text); background: var(--portal-surface); }
+.form-viewer :focus-visible { outline: 2px solid var(--portal-accent); outline-offset: -2px; }
+
+@media (max-width: 40em) {
+  .form-viewer .form-note::after { content: "Большую форму можно прокручивать по горизонтали."; font-size: .62rem; }
+  .form-viewer:modal .form-note::after { display: none; }
+}
+
+.md-typeset .portal-demo .form-example { margin: 0; }
+.md-typeset .portal-demo .form-viewer:not(:modal) iframe { max-height: clamp(275px, 26vw, 390px); }
+.md-typeset .portal-demo .form-viewer:not(:modal) .form-tools,
+.md-typeset .portal-demo .form-viewer:not(:modal) .form-note { padding: .23rem .38rem; font-size: .62rem; }
+.md-typeset .portal-demo .form-viewer:not(:modal) .form-note::after { display: none; }
+.md-typeset .form-viewer:not(:modal) iframe[data-key=dispatcher] { min-height: 172px; }

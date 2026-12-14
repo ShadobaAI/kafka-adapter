@@ -12,6 +12,8 @@ validation:
 
 hooks:
   - docs_theme/anchors.py
+  - docs_theme/bsl.py
+  - docs_theme/mockups.py
 
 theme:
   name: material
@@ -21,15 +23,13 @@ theme:
   logo: assets/images/logo.svg
   favicon: assets/images/logo.svg
   palette:
-    - media: "(prefers-color-scheme: light)"
-      scheme: default
+    - scheme: default
       primary: indigo
       accent: indigo
       toggle:
         icon: material/brightness-7
         name: Тёмная тема
-    - media: "(prefers-color-scheme: dark)"
-      scheme: slate
+    - scheme: slate
       primary: indigo
       accent: indigo
       toggle:
@@ -67,20 +67,15 @@ plugins:
       lang:
         - ru
         - en
-      separator: '[\s\-\.\_]+'
+      # Короткие слова запроса совпадают с началом общих тегов «входящие» и «исходящие».
+      # Название конкретного раздела важнее тега и упоминания в тексте.
+      fields:
+        title: { boost: 40 }
+        tags: { boost: 3 }
+        text: { boost: 1 }
+      separator: '[\s\-._,;:?!()«»\[\]/]+'
   - tags
   - awesome-pages
-  - glightbox:
-      touchNavigation: true
-      loop: false
-      effect: fade
-      slide_effect: slide
-      width: 100%
-      height: auto
-      zoomable: true
-      draggable: true
-      auto_caption: false
-      caption_position: bottom
   - git-revision-date-localized:
       locale: ru
       type: date
@@ -144,89 +139,89 @@ extra:
 
 nav:
   - Главная: index.md
-  - Начало работы:
-    - start/index.md
-    - "Выгрузка: 1С → Kafka": start/outgoing.md
-    - "Загрузка: Kafka → 1С": start/incoming.md
-  - Обзор:
-    - overview/index.md
-    - О проекте: overview/about.md
-    - Возможности адаптера: overview/capabilities.md
-    - Архитектура: overview/architecture.md
-    - Потоки данных: overview/data-flow.md
-    - Принципы и ограничения: overview/principles.md
-  - Руководства:
-    - user/index.md
-    - Установка и подключение:
-      - user/installation/index.md
-      - Требования: user/installation/requirements.md
-      - Как расширение конфигурации: user/installation/extension.md
-      - В основную конфигурацию: user/installation/main-config.md
-      - Адаптация подсистемы: user/installation/adaptation.md
-      - Роли и права: user/installation/roles.md
-      - Обновление версий: user/installation/updating.md
-    - Настройка подсистемы:
-      - user/configuration/index.md
-      - Брокеры: user/configuration/brokers.md
-      - "Продюсеры — выгрузка": user/configuration/producers.md
-      - "Консьюмеры — загрузка": user/configuration/consumers.md
-      - Фоновые и регламентные задания: user/configuration/jobs.md
-      - Очереди и уведомления: user/configuration/alerts.md
-      - Логирование: user/configuration/logging.md
-    - Разработка интеграции:
-      - user/development/index.md
-      - Программный API: user/development/api.md
-      - Обработчик продюсера: user/development/producer-handler.md
-      - Обработчик консьюмера: user/development/consumer-handler.md
-      - Прямой API — справочник: user/development/direct-api.md
-      - Конвертация данных 3.1: user/development/conversion-data.md
-      - Контракты сообщений:
-        - Контракт AsyncAPI 3.1: project/asyncapi-yaml.md
-        - Модель XDTO в адаптере: project/adapter-xdto-requirements.md
-        - "XDTO: модель данных обмена": project/xdto.md
-        - Требования к YAML для генерации XDTO-модели: project/yaml-requirements-for-xdto.md
-        - Генерация XSD из YAML: project/xsd-generation.md
-    - Примеры:
-      - user/examples/index.md
-      - "Выгрузка: 1С → Kafka":
-        - Справочник: user/examples/outgoing-catalog.md
-        - Документ с табличной частью: user/examples/outgoing-document.md
-        - Строки отдельными сообщениями: user/examples/outgoing-split-rows.md
-        - Независимый регистр: user/examples/outgoing-register.md
-        - Регистр по регистратору: user/examples/outgoing-recorder.md
-        - Подавление регистрации: user/examples/suppress.md
-        - Регистрация из кода: user/examples/force-registration.md
-        - Произвольные события: user/examples/custom-events.md
-      - "Загрузка: Kafka → 1С":
-        - Создание или обновление справочника: user/examples/incoming-catalog.md
-        - Регистр сведений: user/examples/incoming-register.md
-        - Отмена обработки: user/examples/incoming-cancel.md
-        - Отложенная обработка заказа: user/examples/incoming-deferred-retry.md
-      - Общие сценарии:
-        - Идемпотентность: user/examples/idempotency.md
-        - Защищённое подключение: user/examples/secure-connection.md
-        - Прямой API — примеры: user/examples/direct-api.md
-    - Эксплуатация:
-      - user/operations/index.md
-      - Мониторинг очередей: user/operations/monitoring.md
-      - Статусы сообщений: user/operations/statuses.md
-      - Обслуживание очередей: user/operations/queue-maintenance.md
-      - Диагностика: user/operations/diagnostics.md
-      - Типовые проблемы: user/operations/troubleshooting.md
-      - Производительность: user/operations/performance.md
+  - Обзор продукта:
+    - Оценка внедрения: overview/index.md
+    - Поставка и лицензия: overview/about.md
+    - Возможности: overview/capabilities.md
+    - Как устроен обмен: overview/architecture.md
+    - Путь сообщения: overview/data-flow.md
+    - Гарантии и ограничения: overview/principles.md
+  - Быстрый старт:
+    - Первое сообщение: start/index.md
+    - Из 1С в Kafka: start/outgoing.md
+    - Из Kafka в 1С: start/incoming.md
+  - Установка:
+    - Как установить адаптер: user/installation/index.md
+    - Системные требования: user/installation/requirements.md
+    - Расширение: user/installation/extension.md
+    - Основная конфигурация: user/installation/main-config.md
+    - Адаптация к БСП: user/installation/adaptation.md
+    - Роли и права: user/installation/roles.md
+    - Приёмка и запуск: user/index.md
+  - Обновление адаптера: user/installation/updating.md
+  - Настройка:
+    - Включение подсистемы: user/configuration/index.md
+    - Брокеры и подключение: user/configuration/brokers.md
+    - Параметры Kafka (librdkafka): user/configuration/librdkafka.md
+    - Продюсеры: user/configuration/producers.md
+    - Консьюмеры: user/configuration/consumers.md
+    - Фоновые и регламентные задания: user/configuration/jobs.md
+    - Очереди и уведомления: user/configuration/alerts.md
+    - Логирование: user/configuration/logging.md
+  - Контракт сообщения:
+    - Проектирование обмена: overview/contract.md
+    - Контракт AsyncAPI 3.1: project/asyncapi-yaml.md
+    - Модель данных XDTO: project/xdto.md
+    - Модель XDTO в адаптере: project/adapter-xdto-requirements.md
+    - Требования к YAML: project/yaml-requirements-for-xdto.md
+    - Генерация XSD из YAML: project/xsd-generation.md
+  - Разработка и API:
+    - Выбор способа обмена: user/development/index.md
+    - Справочник API: user/development/api.md
+    - Обработчик продюсера: user/development/producer-handler.md
+    - Обработчик консьюмера: user/development/consumer-handler.md
+    - Прямой API без очереди: user/development/direct-api.md
+    - Конвертация данных 3.1: user/development/conversion-data.md
+  - Примеры:
+    - Проверка интеграции: user/examples/index.md
+    - Справочник между двумя базами: user/examples/catalog-sync.md
+    - Отправка:
+      - Справочник: user/examples/outgoing-catalog.md
+      - Документ с табличной частью: user/examples/outgoing-document.md
+      - Строки отдельными сообщениями: user/examples/outgoing-split-rows.md
+      - Независимый регистр: user/examples/outgoing-register.md
+      - Регистр по регистратору: user/examples/outgoing-recorder.md
+      - Подавление регистрации: user/examples/suppress.md
+      - Регистрация из кода: user/examples/force-registration.md
+      - Произвольные события: user/examples/custom-events.md
+    - Получение:
+      - Создание и обновление элемента: user/examples/incoming-catalog.md
+      - Регистр сведений: user/examples/incoming-register.md
+      - Отмена обработки: user/examples/incoming-cancel.md
+      - Отложенная обработка заказа: user/examples/incoming-deferred-retry.md
+    - Идемпотентность: user/examples/idempotency.md
+    - Защищённое подключение: user/examples/secure-connection.md
+    - Прямой API в коде: user/examples/direct-api.md
+  - Эксплуатация:
+    - Восстановление обмена: user/operations/index.md
+    - Мониторинг очередей: user/operations/monitoring.md
+    - Регистрация изменений: user/operations/registration.md
+    - Пакетная регистрация изменений: user/operations/batch-registration.md
+    - Статусы сообщений: user/operations/statuses.md
+    - Диагностика по журналам: user/operations/diagnostics.md
+    - Ошибки и решения: user/operations/troubleshooting.md
+    - Обслуживание очередей: user/operations/queue-maintenance.md
+    - Производительность: user/operations/performance.md
   - Разработка адаптера:
-    - project/index.md
-    - Окружение и участие:
-      - Участие в разработке: project/contributing.md
-      - Окружение: project/environment.md
-      - Репозитории: project/repositories.md
-    - Устройство подсистемы:
-      - Архитектура модулей: project/modules.md
-      - Объекты метаданных: project/metadata.md
-      - Управляющие константы: project/constants.md
-      - Расширение адаптера: project/extending.md
-    - Поставка и CI:
-      - Форматы поставки: project/delivery-formats.md
-      - Сборка и проверка релиза: project/release-ci.md
+    - Как внести изменение: project/index.md
+    - Архитектура модулей: project/modules.md
+    - Объекты метаданных: project/metadata.md
+    - Управляющие константы: project/constants.md
+    - Расширение адаптера: project/extending.md
+    - Окружение: project/environment.md
+    - Репозитории: project/repositories.md
+    - Форматы поставки: project/delivery-formats.md
+    - Сборка и проверка релиза: project/release-ci.md
+    - Участие в разработке: project/contributing.md
+  - Вопросы и ответы: faq/index.md
   - Глоссарий: glossary.md
-  - FAQ: faq/index.md

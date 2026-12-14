@@ -118,6 +118,9 @@
           const { svg } = await mermaid.render("portal-diagram-" + ++sequence, diagram.definition);
           if (active?.preview === diagram.preview) close();
           diagram.preview.innerHTML = svg;
+          // Mermaid adds inline max-width for state and sequence diagrams.
+          // Let the preview fit the article and the dialog control its own zoom.
+          diagram.preview.querySelector("svg").style.removeProperty("max-width");
           diagram.button.hidden = false;
         } catch (error) {
           showError(diagram);
