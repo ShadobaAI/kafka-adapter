@@ -1,4 +1,4 @@
-// Срез демонстрационной базы. Порядок соответствует типам в registration.md и batch.md.
+// Данные макетов для registration.md и batch-registration.md.
 // У подчинённого регистра один регистратор на 1 000 записей.
 const examples = [
   { producer: 'ТестовыйСправочник', ref: '-catalog', rows: 1010 },
@@ -74,7 +74,6 @@ function registration() {
     return !condition || !enabled.checked || condition.value === 'Да'
   }
   function refresh() {
-    value.value = '0'
     if (selected === 1) lists[selected].querySelector('tbody').hidden = !match()
     updatePager()
   }
@@ -92,6 +91,7 @@ function registration() {
     if (filterBody.rows.length > 1) filterBody.deleteRow(1)
     selectRow(filterBody.rows[0])
     condition = undefined
+    value.value = '0'
     refresh()
     tip(item ? (item.rows > 3 ? 'В списке показаны первые три строки примера. Для полного количества нажмите ↻.'
       : 'Нажмите ↻, чтобы пересчитать строки с учётом отбора.') : 'Выберите тип объекта под заголовком группы.')
@@ -181,17 +181,16 @@ function registration() {
     condition.focus()
     tip('Единственный документ проведён. Смените «Да» на «Нет» и повторите подсчёт. Флажок отключает условие.')
   }
-  const total = () => match() ? examples[selected].rows : 0
+  const total = () => match() ? (examples[selected].recorders ?? examples[selected].rows) : 0
   onCommand[countCommand] = () => {
     value.value = number(total())
-    tip(selected === 3 ? '1 000 строк относятся к одному регистратору. В пакетной форме получится 1.'
-      : 'Строк по текущему отбору — ' + value.value + '. Подсчёт не создаёт сообщений.')
+    tip(selected === 3 ? 'У 1 000 строк один регистратор. Обе формы показывают 1.'
+      : 'К регистрации по текущему отбору — ' + value.value + '. Подсчёт не создаёт сообщений.')
   }
   onCommand[registerCommand] = () => {
     if (!examples[selected]) return tip('Выберите тип объекта под заголовком группы.')
     const target = producer.value || 'Подбор по типу. В 1С для него могут быть настроены несколько продюсеров'
-    const amount = examples[selected].recorders ?? total()
-    tip('Предпросмотр. ' + target + '. К регистрации — ' + number(amount) +
+    tip('Предпросмотр. ' + target + '. К регистрации — ' + number(total()) +
       (selected < 2 ? (mode.querySelector('input').checked ? ' (объект).' : ' (ссылка).') : '.') + ' Очередь не менялась.')
   }
   mode.onchange = () => tip(mode.querySelector('input').checked ? 'При регистрации 1С получит объект по ссылке.'
@@ -255,7 +254,7 @@ function batch() {
     if (onlyChecked && !flag(row).checked) return
     const item = examples[producer.selectedIndex - 1]
     row.cells[2].textContent = number(item.recorders ?? item.rows)
-    tip(item.ref === '-dependent' ? 'Один регистратор на 1 000 записей. В обычной форме счётчик показывает число строк.'
+    tip(item.ref === '-dependent' ? 'У 1 000 строк один регистратор. Обе формы показывают 1.'
       : 'У этого продюсера один тип. Сравните счётчик с обычной регистрацией без отбора.')
   }
   onCommand[countCommand] = () => current() && flag(current()).checked ? ask.showModal() : fill(false)
