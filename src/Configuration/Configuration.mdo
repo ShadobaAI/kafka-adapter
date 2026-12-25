@@ -56,8 +56,8 @@
   <sessionParameters>SessionParameter.кфкСчетчикКомбинированнойМетки</sessionParameters>
   <roles>Role.кфкБазовыеПрава</roles>
   <roles>Role.кфкПолныеПрава</roles>
-  <commonTemplates>CommonTemplate.кфкАдаптерKafka</commonTemplates>
   <commonTemplates>CommonTemplate.кфкJSONEditor</commonTemplates>
+  <commonTemplates>CommonTemplate.кфкАдаптерKafka</commonTemplates>
   <commonTemplates>CommonTemplate.кфкСвойстваLibrdKafka</commonTemplates>
   <commonModules>CommonModule.кфкИнтеграция</commonModules>
   <commonModules>CommonModule.кфкИнтеграцияКлиент</commonModules>
@@ -95,17 +95,25 @@
   <catalogs>Catalog.кфкПродюсеры</catalogs>
   <catalogs>Catalog.Пользователи</catalogs>
   <enums>Enum.кфкСобытияРегистрации</enums>
-  <enums>Enum.кфкТипыОбработчиков</enums>
   <enums>Enum.кфкСтатусыСообщений</enums>
+  <enums>Enum.кфкТипыОбработчиков</enums>
   <dataProcessors>DataProcessor.кфкИнтеграция</dataProcessors>
   <dataProcessors>DataProcessor.кфкПанельАдминистрирования</dataProcessors>
   <dataProcessors>DataProcessor.кфкРегистрацияИзменений</dataProcessors>
-  <informationRegisters>InformationRegister.кфкВходящиеСообщения</informationRegisters>
+  <informationRegisters>InformationRegister.кфкИсходящиеВОчередиОтправки</informationRegisters>
+  <informationRegisters>InformationRegister.кфкИсходящиеВОчередиСериализации</informationRegisters>
+  <informationRegisters>InformationRegister.кфкИсходящиеВПотокахОтправки</informationRegisters>
+  <informationRegisters>InformationRegister.кфкИсходящиеВПотокахСериализации</informationRegisters>
+  <informationRegisters>InformationRegister.кфкИсходящиеПоследниеРегистрации</informationRegisters>
+  <informationRegisters>InformationRegister.кфкИсходящиеРегистрации</informationRegisters>
+  <informationRegisters>InformationRegister.кфкИсходящиеРезультатыОпераций</informationRegisters>
   <informationRegisters>InformationRegister.кфкИсходящиеСообщения</informationRegisters>
-  <informationRegisters>InformationRegister.кфкОчередьПотоков</informationRegisters>
   <informationRegisters>InformationRegister.кфкПараметрыКонтроляИнтеграции</informationRegisters>
   <informationRegisters>InformationRegister.кфкПараметрыЛогирования</informationRegisters>
   <informationRegisters>InformationRegister.кфкПараметрыОчисткиХранилища</informationRegisters>
-  <informationRegisters>InformationRegister.кфкПозицииОпераций</informationRegisters>
+  <informationRegisters>InformationRegister.кфкУдалитьВходящиеСообщения</informationRegisters>
+  <informationRegisters>InformationRegister.кфкУдалитьИсходящиеСообщения</informationRegisters>
+  <informationRegisters>InformationRegister.кфкУдалитьОчередьПотоков</informationRegisters>
+  <informationRegisters>InformationRegister.кфкУдалитьПозицииОпераций</informationRegisters>
   <informationRegisters>InformationRegister.кфкХэшСуммыСообщений</informationRegisters>
 </mdclass:Configuration>

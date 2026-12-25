@@ -15,13 +15,13 @@
     </placementFragments>
     <placementFragments>
       <group>CommandGroup.кфкОчередиСообщений</group>
-      <commands>InformationRegister.кфкИсходящиеСообщения.StandardCommand.OpenList</commands>
-      <commands>InformationRegister.кфкВходящиеСообщения.StandardCommand.OpenList</commands>
+      <commands>InformationRegister.кфкУдалитьИсходящиеСообщения.StandardCommand.OpenList</commands>
+      <commands>InformationRegister.кфкУдалитьВходящиеСообщения.StandardCommand.OpenList</commands>
     </placementFragments>
     <placementFragments>
       <group>CommandGroup.кфкСлужебныеРегистры</group>
-      <commands>InformationRegister.кфкОчередьПотоков.StandardCommand.OpenList</commands>
-      <commands>InformationRegister.кфкПозицииОпераций.StandardCommand.OpenList</commands>
+      <commands>InformationRegister.кфкУдалитьОчередьПотоков.StandardCommand.OpenList</commands>
+      <commands>InformationRegister.кфкУдалитьПозицииОпераций.StandardCommand.OpenList</commands>
       <commands>InformationRegister.кфкХэшСуммыСообщений.StandardCommand.OpenList</commands>
     </placementFragments>
   </commandsPlacement>
@@ -40,8 +40,8 @@
     </orderFragments>
     <orderFragments>
       <group>CommandGroup.кфкОчередиСообщений</group>
-      <commands>InformationRegister.кфкИсходящиеСообщения.StandardCommand.OpenList</commands>
-      <commands>InformationRegister.кфкВходящиеСообщения.StandardCommand.OpenList</commands>
+      <commands>InformationRegister.кфкУдалитьИсходящиеСообщения.StandardCommand.OpenList</commands>
+      <commands>InformationRegister.кфкУдалитьВходящиеСообщения.StandardCommand.OpenList</commands>
     </orderFragments>
     <orderFragments>
       <group>NavigationPanelSeeAlso</group>
@@ -49,8 +49,8 @@
     </orderFragments>
     <orderFragments>
       <group>CommandGroup.кфкСлужебныеРегистры</group>
-      <commands>InformationRegister.кфкОчередьПотоков.StandardCommand.OpenList</commands>
-      <commands>InformationRegister.кфкПозицииОпераций.StandardCommand.OpenList</commands>
+      <commands>InformationRegister.кфкУдалитьОчередьПотоков.StandardCommand.OpenList</commands>
+      <commands>InformationRegister.кфкУдалитьПозицииОпераций.StandardCommand.OpenList</commands>
       <commands>InformationRegister.кфкХэшСуммыСообщений.StandardCommand.OpenList</commands>
     </orderFragments>
   </commandsOrder>

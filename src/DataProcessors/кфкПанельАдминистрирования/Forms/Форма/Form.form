@@ -551,7 +551,7 @@
               </extInfo>
             </extendedTooltip>
             <type>Hyperlink</type>
-            <commandName>InformationRegister.кфкИсходящиеСообщения.StandardCommand.OpenList</commandName>
+            <commandName>InformationRegister.кфкУдалитьИсходящиеСообщения.StandardCommand.OpenList</commandName>
             <buttonImportance>Normal</buttonImportance>
             <representation>Auto</representation>
             <autoMaxWidth>true</autoMaxWidth>
@@ -582,7 +582,7 @@
               </extInfo>
             </extendedTooltip>
             <type>Hyperlink</type>
-            <commandName>InformationRegister.кфкВходящиеСообщения.StandardCommand.OpenList</commandName>
+            <commandName>InformationRegister.кфкУдалитьВходящиеСообщения.StandardCommand.OpenList</commandName>
             <buttonImportance>Normal</buttonImportance>
             <representation>Auto</representation>
             <autoMaxWidth>true</autoMaxWidth>
@@ -901,7 +901,7 @@
           </extInfo>
         </extendedTooltip>
         <type>Hyperlink</type>
-        <commandName>InformationRegister.кфкОчередьПотоков.StandardCommand.OpenList</commandName>
+        <commandName>InformationRegister.кфкУдалитьОчередьПотоков.StandardCommand.OpenList</commandName>
         <buttonImportance>Normal</buttonImportance>
         <representation>Auto</representation>
         <autoMaxWidth>true</autoMaxWidth>
@@ -937,7 +937,7 @@
           </extInfo>
         </extendedTooltip>
         <type>Hyperlink</type>
-        <commandName>InformationRegister.кфкПозицииОпераций.StandardCommand.OpenList</commandName>
+        <commandName>InformationRegister.кфкУдалитьПозицииОпераций.StandardCommand.OpenList</commandName>
         <buttonImportance>Normal</buttonImportance>
         <representation>Auto</representation>
         <autoMaxWidth>true</autoMaxWidth>

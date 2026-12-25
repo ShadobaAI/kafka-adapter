@@ -9,16 +9,16 @@
   <privilegedGetMode>true</privilegedGetMode>
   <content>Catalog.кфкПродюсеры</content>
   <content>Catalog.кфкКонсьюмеры</content>
-  <content>InformationRegister.кфкВходящиеСообщения</content>
+  <content>InformationRegister.кфкУдалитьВходящиеСообщения</content>
   <content>Catalog.кфкБрокеры</content>
-  <content>InformationRegister.кфкИсходящиеСообщения</content>
-  <content>InformationRegister.кфкОчередьПотоков</content>
+  <content>InformationRegister.кфкУдалитьИсходящиеСообщения</content>
+  <content>InformationRegister.кфкУдалитьОчередьПотоков</content>
   <content>DataProcessor.кфкИнтеграция</content>
   <content>Constant.кфкБлокировкаИнтеграции</content>
   <content>Constant.кфкФорматИмениФайловЛогированияКомпоненты</content>
   <content>Enum.кфкСтатусыСообщений</content>
   <content>DataProcessor.кфкРегистрацияИзменений</content>
-  <content>InformationRegister.кфкПозицииОпераций</content>
+  <content>InformationRegister.кфкУдалитьПозицииОпераций</content>
   <content>Constant.кфкКаталогЛогированияКомпоненты</content>
   <content>InformationRegister.кфкПараметрыОчисткиХранилища</content>
   <content>Constant.кфкИспользоватьКонтрольИнтеграции</content>

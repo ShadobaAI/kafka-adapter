@@ -59,7 +59,7 @@
 		</right>
 	</object>
 	<object>
-		<name>InformationRegister.кфкПозицииОпераций</name>
+		<name>InformationRegister.кфкУдалитьПозицииОпераций</name>
 		<right>
 			<name>Read</name>
 			<value>true</value>
@@ -250,14 +250,14 @@
 		</right>
 	</object>
 	<object>
-		<name>InformationRegister.кфкИсходящиеСообщения.Command.ИсторияВыгрузки</name>
+		<name>InformationRegister.кфкУдалитьИсходящиеСообщения.Command.ИсторияВыгрузки</name>
 		<right>
 			<name>View</name>
 			<value>true</value>
 		</right>
 	</object>
 	<object>
-		<name>InformationRegister.кфкИсходящиеСообщения</name>
+		<name>InformationRegister.кфкУдалитьИсходящиеСообщения</name>
 		<right>
 			<name>Read</name>
 			<value>true</value>
@@ -276,7 +276,7 @@
 		</right>
 	</object>
 	<object>
-		<name>InformationRegister.кфкОчередьПотоков</name>
+		<name>InformationRegister.кфкУдалитьОчередьПотоков</name>
 		<right>
 			<name>Read</name>
 			<value>true</value>
@@ -428,7 +428,7 @@
 		</right>
 	</object>
 	<object>
-		<name>InformationRegister.кфкВходящиеСообщения</name>
+		<name>InformationRegister.кфкУдалитьВходящиеСообщения</name>
 		<right>
 			<name>Read</name>
 			<value>true</value>

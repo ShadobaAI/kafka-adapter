@@ -20,10 +20,10 @@
   <content>Catalog.кфкПродюсеры</content>
   <content>Enum.кфкСтатусыСообщений</content>
   <content>DataProcessor.кфкИнтеграция</content>
-  <content>InformationRegister.кфкВходящиеСообщения</content>
+  <content>InformationRegister.кфкУдалитьВходящиеСообщения</content>
   <content>CommonModule.кфкИнтеграция</content>
   <content>CommonPicture.кфкРазделИнтеграция16</content>
-  <content>InformationRegister.кфкИсходящиеСообщения</content>
+  <content>InformationRegister.кфкУдалитьИсходящиеСообщения</content>
   <content>CommonModule.кфкОбработкаСобытийСлужебный</content>
   <content>Constant.кфкИспользоватьИнтеграцию</content>
   <content>FunctionalOption.кфкИспользоватьИнтеграцию</content>
@@ -49,9 +49,9 @@
   <content>Constant.кфкИспользоватьКонтрольИнтеграции</content>
   <content>FunctionalOption.кфкИспользоватьКонтрольИнтеграции</content>
   <content>InformationRegister.кфкПараметрыКонтроляИнтеграции</content>
-  <content>InformationRegister.кфкПозицииОпераций</content>
+  <content>InformationRegister.кфкУдалитьПозицииОпераций</content>
   <content>Role.кфкБазовыеПрава</content>
-  <content>InformationRegister.кфкОчередьПотоков</content>
+  <content>InformationRegister.кфкУдалитьОчередьПотоков</content>
   <content>DataProcessor.кфкРегистрацияИзменений</content>
   <content>Role.кфкПолныеПрава</content>
   <content>CommonTemplate.кфкJSONEditor</content>
@@ -80,4 +80,12 @@
   <content>StyleItem.кфкШрифтЗаголовкаПредупреждения</content>
   <content>SessionParameter.кфкСчетчикКомбинированнойМетки</content>
   <content>CommandGroup.кфкСлужебныеРегистры</content>
+  <content>InformationRegister.кфкИсходящиеВОчередиСериализации</content>
+  <content>InformationRegister.кфкИсходящиеВОчередиОтправки</content>
+  <content>InformationRegister.кфкИсходящиеВПотокахОтправки</content>
+  <content>InformationRegister.кфкИсходящиеВПотокахСериализации</content>
+  <content>InformationRegister.кфкИсходящиеПоследниеРегистрации</content>
+  <content>InformationRegister.кфкИсходящиеРегистрации</content>
+  <content>InformationRegister.кфкИсходящиеРезультатыОпераций</content>
+  <content>InformationRegister.кфкИсходящиеСообщения</content>
 </mdclass:Subsystem>

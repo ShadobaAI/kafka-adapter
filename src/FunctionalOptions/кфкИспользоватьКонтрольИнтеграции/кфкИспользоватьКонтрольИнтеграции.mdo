@@ -8,5 +8,5 @@
   <location>Constant.кфкИспользоватьКонтрольИнтеграции</location>
   <privilegedGetMode>true</privilegedGetMode>
   <content>InformationRegister.кфкПараметрыКонтроляИнтеграции</content>
-  <content>InformationRegister.кфкПозицииОпераций</content>
+  <content>InformationRegister.кфкУдалитьПозицииОпераций</content>
 </mdclass:FunctionalOption>
