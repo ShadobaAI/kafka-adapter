@@ -517,9 +517,6 @@
     <verticalStretch>true</verticalStretch>
     <enableStartDrag>true</enableStartDrag>
     <fileDragMode>AsFileRef</fileDragMode>
-    <rowPictureDataPath xsi:type="form:DataPath">
-      <segments>Список.DefaultPicture</segments>
-    </rowPictureDataPath>
     <autoMaxCardHeight>true</autoMaxCardHeight>
     <extInfo xsi:type="form:DynamicListTableExtInfo">
       <autoRefreshPeriod>60</autoRefreshPeriod>
@@ -590,9 +587,7 @@
 		0)) * &amp;ОснованиеСчетчикаКомбинированнойМетки КАК КомбинированнаяМеткаНомер,
 	Т.РазделПредставление КАК РазделПредставление
 ИЗ
-	РегистрСведений.кфкПозицииОпераций КАК Т</queryText>
-      <mainTable>InformationRegister.кфкУдалитьПозицииОпераций</mainTable>
-      <dynamicDataRead>true</dynamicDataRead>
+	РегистрСведений.кфкУдалитьПозицииОпераций КАК Т</queryText>
       <autoFillAvailableFields>true</autoFillAvailableFields>
       <customQuery>true</customQuery>
       <autoSaveUserSettings>true</autoSaveUserSettings>
@@ -608,6 +603,12 @@
             </content>
           </localValue>
         </title>
+        <role>
+          <dimension>true</dimension>
+          <accountTypeExpression></accountTypeExpression>
+          <balanceGroupName></balanceGroupName>
+          <accountField></accountField>
+        </role>
       </fields>
       <fields xsi:type="schema:DataCompositionSchemaDataSetField">
         <dataPath>Раздел.ХешСумма</dataPath>
@@ -620,6 +621,12 @@
             </content>
           </localValue>
         </title>
+        <role>
+          <dimension>true</dimension>
+          <accountTypeExpression></accountTypeExpression>
+          <balanceGroupName></balanceGroupName>
+          <accountField></accountField>
+        </role>
       </fields>
       <fields xsi:type="schema:DataCompositionSchemaDataSetField">
         <dataPath>КомбинированнаяМетка</dataPath>
@@ -636,6 +643,12 @@
             </content>
           </localValue>
         </title>
+        <role>
+          <dimension>true</dimension>
+          <accountTypeExpression></accountTypeExpression>
+          <balanceGroupName></balanceGroupName>
+          <accountField></accountField>
+        </role>
       </fields>
       <fields xsi:type="schema:DataCompositionSchemaDataSetField">
         <dataPath>КомбинированнаяМетка.Дата</dataPath>

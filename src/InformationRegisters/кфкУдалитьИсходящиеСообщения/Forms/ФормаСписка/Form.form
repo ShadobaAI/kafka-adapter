@@ -1219,9 +1219,6 @@
     <verticalStretch>true</verticalStretch>
     <enableStartDrag>true</enableStartDrag>
     <fileDragMode>AsFileRef</fileDragMode>
-    <rowPictureDataPath xsi:type="form:DataPath">
-      <segments>Список.DefaultPicture</segments>
-    </rowPictureDataPath>
     <autoMaxCardHeight>true</autoMaxCardHeight>
     <extInfo xsi:type="form:DynamicListTableExtInfo">
       <autoRefresh>true</autoRefresh>
@@ -1883,19 +1880,29 @@
 	Т.МеткаИзменения - ВЫРАЗИТЬ(ЦЕЛ(Т.МеткаИзменения / &amp;ОснованиеСчетчикаКомбинированнойМетки) КАК ЧИСЛО(30, 0)) *
 		&amp;ОснованиеСчетчикаКомбинированнойМетки КАК МеткаИзмененияНомер
 ИЗ
-	РегистрСведений.кфкИсходящиеСообщения КАК Т</queryText>
-      <mainTable>InformationRegister.кфкУдалитьИсходящиеСообщения</mainTable>
-      <dynamicDataRead>true</dynamicDataRead>
+	РегистрСведений.кфкУдалитьИсходящиеСообщения КАК Т</queryText>
       <autoFillAvailableFields>true</autoFillAvailableFields>
       <customQuery>true</customQuery>
       <getInvisibleFieldPresentations>true</getInvisibleFieldPresentations>
       <fields xsi:type="schema:DataCompositionSchemaDataSetField">
         <dataPath>КлючЗаписи</dataPath>
         <field>КлючЗаписи</field>
+        <role>
+          <dimension>true</dimension>
+          <accountTypeExpression></accountTypeExpression>
+          <balanceGroupName></balanceGroupName>
+          <accountField></accountField>
+        </role>
       </fields>
       <fields xsi:type="schema:DataCompositionSchemaDataSetField">
         <dataPath>МеткаРегистрации</dataPath>
         <field>МеткаРегистрации</field>
+        <role>
+          <dimension>true</dimension>
+          <accountTypeExpression></accountTypeExpression>
+          <balanceGroupName></balanceGroupName>
+          <accountField></accountField>
+        </role>
       </fields>
       <fields xsi:type="schema:DataCompositionSchemaDataSetField">
         <dataPath>Статус</dataPath>
@@ -1972,6 +1979,12 @@
             </content>
           </localValue>
         </title>
+        <role>
+          <dimension>true</dimension>
+          <accountTypeExpression></accountTypeExpression>
+          <balanceGroupName></balanceGroupName>
+          <accountField></accountField>
+        </role>
       </fields>
       <fields xsi:type="schema:DataCompositionSchemaDataSetField">
         <dataPath>МеткаРегистрации.Дата</dataPath>
@@ -1984,6 +1997,12 @@
             </content>
           </localValue>
         </title>
+        <role>
+          <dimension>true</dimension>
+          <accountTypeExpression></accountTypeExpression>
+          <balanceGroupName></balanceGroupName>
+          <accountField></accountField>
+        </role>
       </fields>
       <fields xsi:type="schema:DataCompositionSchemaDataSetField">
         <dataPath>МеткаИзменения.Дата</dataPath>
@@ -2020,6 +2039,12 @@
             </content>
           </localValue>
         </title>
+        <role>
+          <dimension>true</dimension>
+          <accountTypeExpression></accountTypeExpression>
+          <balanceGroupName></balanceGroupName>
+          <accountField></accountField>
+        </role>
       </fields>
       <fields xsi:type="schema:DataCompositionSchemaDataSetField">
         <dataPath>МеткаИзменения.МС</dataPath>
@@ -2056,18 +2081,6 @@
             </content>
           </localValue>
         </title>
-      </fields>
-      <fields xsi:type="schema:DataCompositionSchemaDataSetField">
-        <dataPath>ИсходныеДанные</dataPath>
-        <field>ИсходныеДанные</field>
-      </fields>
-      <fields xsi:type="schema:DataCompositionSchemaDataSetField">
-        <dataPath>Заголовки</dataPath>
-        <field>Заголовки</field>
-      </fields>
-      <fields xsi:type="schema:DataCompositionSchemaDataSetField">
-        <dataPath>ТелоСообщения</dataPath>
-        <field>ТелоСообщения</field>
       </fields>
       <parameters>
         <name>МоментОтсчетаКомбинированнойМетки</name>

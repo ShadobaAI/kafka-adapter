@@ -48,17 +48,19 @@
     <defaultItem>true</defaultItem>
     <titleLocation>None</titleLocation>
     <items xsi:type="form:FormField">
-      <name>КлючЗаписи</name>
-      <id>60</id>
+      <name>КлючМаршрута</name>
+      <id>166</id>
       <visible>true</visible>
       <enabled>true</enabled>
-      <userVisible/>
+      <userVisible>
+        <common>true</common>
+      </userVisible>
       <dataPath xsi:type="form:DataPath">
-        <segments>Список.КлючЗаписи</segments>
+        <segments>Список.КлючМаршрута</segments>
       </dataPath>
       <extendedTooltip>
-        <name>КлючЗаписиРасширеннаяПодсказка</name>
-        <id>62</id>
+        <name>КлючМаршрутаРасширеннаяПодсказка</name>
+        <id>168</id>
         <type>Label</type>
         <autoMaxWidth>true</autoMaxWidth>
         <autoMaxHeight>true</autoMaxHeight>
@@ -67,8 +69,8 @@
         </extInfo>
       </extendedTooltip>
       <contextMenu>
-        <name>КлючЗаписиКонтекстноеМеню</name>
-        <id>61</id>
+        <name>КлючМаршрутаКонтекстноеМеню</name>
+        <id>167</id>
         <autoFill>true</autoFill>
       </contextMenu>
       <type>LabelField</type>
@@ -107,83 +109,6 @@
       </contextMenu>
       <type>LabelField</type>
       <editMode>Auto</editMode>
-      <showInHeader>true</showInHeader>
-      <headerHorizontalAlign>Left</headerHorizontalAlign>
-      <showInFooter>true</showInFooter>
-      <extInfo xsi:type="form:LabelFieldExtInfo">
-        <autoMaxWidth>true</autoMaxWidth>
-        <autoMaxHeight>true</autoMaxHeight>
-      </extInfo>
-    </items>
-    <items xsi:type="form:FormField">
-      <name>Продюсер</name>
-      <id>16</id>
-      <visible>true</visible>
-      <enabled>true</enabled>
-      <userVisible>
-        <common>true</common>
-      </userVisible>
-      <dataPath xsi:type="form:DataPath">
-        <segments>Список.Продюсер</segments>
-      </dataPath>
-      <defaultItem>true</defaultItem>
-      <extendedTooltip>
-        <name>ПродюсерРасширеннаяПодсказка</name>
-        <id>18</id>
-        <type>Label</type>
-        <autoMaxWidth>true</autoMaxWidth>
-        <autoMaxHeight>true</autoMaxHeight>
-        <extInfo xsi:type="form:LabelDecorationExtInfo">
-          <horizontalAlign>Left</horizontalAlign>
-        </extInfo>
-      </extendedTooltip>
-      <contextMenu>
-        <name>ПродюсерКонтекстноеМеню</name>
-        <id>17</id>
-        <autoFill>true</autoFill>
-      </contextMenu>
-      <type>LabelField</type>
-      <editMode>Enter</editMode>
-      <showInHeader>true</showInHeader>
-      <headerHorizontalAlign>Left</headerHorizontalAlign>
-      <showInFooter>true</showInFooter>
-      <extInfo xsi:type="form:LabelFieldExtInfo">
-        <autoMaxWidth>true</autoMaxWidth>
-        <autoMaxHeight>true</autoMaxHeight>
-      </extInfo>
-    </items>
-    <items xsi:type="form:FormField">
-      <name>ТипОбъект</name>
-      <id>19</id>
-      <title>
-        <key>ru</key>
-        <value>Тип объекта</value>
-      </title>
-      <visible>true</visible>
-      <enabled>true</enabled>
-      <userVisible>
-        <common>true</common>
-      </userVisible>
-      <dataPath xsi:type="form:DataPath">
-        <segments>Список.ТипОбъект</segments>
-      </dataPath>
-      <extendedTooltip>
-        <name>ТипОбъектРасширеннаяПодсказка</name>
-        <id>21</id>
-        <type>Label</type>
-        <autoMaxWidth>true</autoMaxWidth>
-        <autoMaxHeight>true</autoMaxHeight>
-        <extInfo xsi:type="form:LabelDecorationExtInfo">
-          <horizontalAlign>Left</horizontalAlign>
-        </extInfo>
-      </extendedTooltip>
-      <contextMenu>
-        <name>ТипОбъектКонтекстноеМеню</name>
-        <id>20</id>
-        <autoFill>true</autoFill>
-      </contextMenu>
-      <type>LabelField</type>
-      <editMode>Enter</editMode>
       <showInHeader>true</showInHeader>
       <headerHorizontalAlign>Left</headerHorizontalAlign>
       <showInFooter>true</showInFooter>
@@ -369,42 +294,6 @@
       <headerHorizontalAlign>Left</headerHorizontalAlign>
       <showInFooter>true</showInFooter>
       <extInfo xsi:type="form:CheckBoxFieldExtInfo"/>
-    </items>
-    <items xsi:type="form:FormField">
-      <name>ДатаРегистрации</name>
-      <id>34</id>
-      <visible>true</visible>
-      <enabled>true</enabled>
-      <userVisible>
-        <common>true</common>
-      </userVisible>
-      <dataPath xsi:type="form:DataPath">
-        <segments>Список.ДатаРегистрации</segments>
-      </dataPath>
-      <extendedTooltip>
-        <name>ДатаРегистрацииРасширеннаяПодсказка</name>
-        <id>36</id>
-        <type>Label</type>
-        <autoMaxWidth>true</autoMaxWidth>
-        <autoMaxHeight>true</autoMaxHeight>
-        <extInfo xsi:type="form:LabelDecorationExtInfo">
-          <horizontalAlign>Left</horizontalAlign>
-        </extInfo>
-      </extendedTooltip>
-      <contextMenu>
-        <name>ДатаРегистрацииКонтекстноеМеню</name>
-        <id>35</id>
-        <autoFill>true</autoFill>
-      </contextMenu>
-      <type>LabelField</type>
-      <editMode>Enter</editMode>
-      <showInHeader>true</showInHeader>
-      <headerHorizontalAlign>Left</headerHorizontalAlign>
-      <showInFooter>true</showInFooter>
-      <extInfo xsi:type="form:LabelFieldExtInfo">
-        <autoMaxWidth>true</autoMaxWidth>
-        <autoMaxHeight>true</autoMaxHeight>
-      </extInfo>
     </items>
     <items xsi:type="form:FormField">
       <name>МеткаРегистрацииМиллисекунды</name>
@@ -1219,9 +1108,6 @@
     <verticalStretch>true</verticalStretch>
     <enableStartDrag>true</enableStartDrag>
     <fileDragMode>AsFileRef</fileDragMode>
-    <rowPictureDataPath xsi:type="form:DataPath">
-      <segments>Список.DefaultPicture</segments>
-    </rowPictureDataPath>
     <autoMaxCardHeight>true</autoMaxCardHeight>
     <extInfo xsi:type="form:DynamicListTableExtInfo">
       <autoRefresh>true</autoRefresh>
@@ -1845,7 +1731,8 @@
     <main>true</main>
     <extInfo xsi:type="form:DynamicListExtInfo">
       <queryText>ВЫБРАТЬ
-	Т.КлючЗаписи КАК КлючЗаписи,
+	Т.КлючМаршрута КАК КлючМаршрута,
+	Т.КлючОбъекта КАК КлючОбъекта,
 	Т.МеткаРегистрации КАК МеткаРегистрации,
 	ЦЕЛ(Т.МеткаРегистрации / &amp;ОснованиеВремениКомбинированнойМетки + &amp;МоментОтсчетаКомбинированнойМетки) КАК
 		МеткаРегистрацииМС,
@@ -1860,12 +1747,8 @@
 	Т.Статус КАК Статус,
 	Т.ЭтоУдаление КАК ЭтоУдаление,
 	Т.КлючСообщения КАК КлючСообщения,
-	Т.Продюсер КАК Продюсер,
-	Т.ТипОбъект КАК ТипОбъект,
 	Т.ТипИсходныхДанных КАК ТипИсходныхДанных,
 	Т.СобытиеРегистрации КАК СобытиеРегистрации,
-	Т.КлючОбъекта КАК КлючОбъекта,
-	Т.ДатаРегистрации КАК ДатаРегистрации,
 	Т.ДатаОбработки КАК ДатаОбработки,
 	Т.ДлОбработкиМС КАК ДлОбработкиМС,
 	Т.ДатаВыгрузки КАК ДатаВыгрузки,
@@ -1878,24 +1761,25 @@
 	ДОБАВИТЬКДАТЕ(&amp;ДатаОтсчетаКомбинированнойМетки, СЕКУНДА, ЦЕЛ(Т.МеткаИзменения /
 		&amp;ОснованиеВремениКомбинированнойМетки) / 1000) КАК МеткаИзмененияДата,
 	ВЫРАЗИТЬ(ЦЕЛ(Т.МеткаИзменения / &amp;ОснованиеСчетчикаКомбинированнойМетки) КАК ЧИСЛО(30, 0)) -
-		ВЫРАЗИТЬ(ЦЕЛ(ВЫРАЗИТЬ(ЦЕЛ(Т.МеткаИзменения / &amp;ОснованиеСчетчикаКомбинированнойМетки) КАК ЧИСЛО(30, 0)) / &amp;ОснованиеСеансаКомбинированнойМетки)
-		КАК ЧИСЛО(20, 0)) * &amp;ОснованиеСеансаКомбинированнойМетки КАК МеткаИзмененияСеанс,
+		ВЫРАЗИТЬ(ЦЕЛ(ВЫРАЗИТЬ(ЦЕЛ(Т.МеткаИзменения / &amp;ОснованиеСчетчикаКомбинированнойМетки) КАК ЧИСЛО(30, 0)) /
+		&amp;ОснованиеСеансаКомбинированнойМетки) КАК ЧИСЛО(20, 0)) * &amp;ОснованиеСеансаКомбинированнойМетки КАК
+		МеткаИзмененияСеанс,
 	Т.МеткаИзменения - ВЫРАЗИТЬ(ЦЕЛ(Т.МеткаИзменения / &amp;ОснованиеСчетчикаКомбинированнойМетки) КАК ЧИСЛО(30, 0)) *
 		&amp;ОснованиеСчетчикаКомбинированнойМетки КАК МеткаИзмененияНомер
 ИЗ
-	РегистрСведений.кфкИсходящиеСообщения КАК Т</queryText>
-      <mainTable>InformationRegister.кфкИсходящиеСообщения_v11</mainTable>
-      <dynamicDataRead>true</dynamicDataRead>
+	РегистрСведений.кфкИсходящиеСообщения_v11 КАК Т</queryText>
       <autoFillAvailableFields>true</autoFillAvailableFields>
       <customQuery>true</customQuery>
       <getInvisibleFieldPresentations>true</getInvisibleFieldPresentations>
       <fields xsi:type="schema:DataCompositionSchemaDataSetField">
-        <dataPath>КлючЗаписи</dataPath>
-        <field>КлючЗаписи</field>
-      </fields>
-      <fields xsi:type="schema:DataCompositionSchemaDataSetField">
         <dataPath>МеткаРегистрации</dataPath>
         <field>МеткаРегистрации</field>
+        <role>
+          <dimension>true</dimension>
+          <accountTypeExpression></accountTypeExpression>
+          <balanceGroupName></balanceGroupName>
+          <accountField></accountField>
+        </role>
       </fields>
       <fields xsi:type="schema:DataCompositionSchemaDataSetField">
         <dataPath>Статус</dataPath>
@@ -1910,14 +1794,6 @@
         <field>КлючСообщения</field>
       </fields>
       <fields xsi:type="schema:DataCompositionSchemaDataSetField">
-        <dataPath>Продюсер</dataPath>
-        <field>Продюсер</field>
-      </fields>
-      <fields xsi:type="schema:DataCompositionSchemaDataSetField">
-        <dataPath>ТипОбъект</dataPath>
-        <field>ТипОбъект</field>
-      </fields>
-      <fields xsi:type="schema:DataCompositionSchemaDataSetField">
         <dataPath>ТипИсходныхДанных</dataPath>
         <field>ТипИсходныхДанных</field>
       </fields>
@@ -1928,10 +1804,12 @@
       <fields xsi:type="schema:DataCompositionSchemaDataSetField">
         <dataPath>КлючОбъекта</dataPath>
         <field>КлючОбъекта</field>
-      </fields>
-      <fields xsi:type="schema:DataCompositionSchemaDataSetField">
-        <dataPath>ДатаРегистрации</dataPath>
-        <field>ДатаРегистрации</field>
+        <role>
+          <dimension>true</dimension>
+          <accountTypeExpression></accountTypeExpression>
+          <balanceGroupName></balanceGroupName>
+          <accountField></accountField>
+        </role>
       </fields>
       <fields xsi:type="schema:DataCompositionSchemaDataSetField">
         <dataPath>ДатаОбработки</dataPath>
@@ -1972,6 +1850,12 @@
             </content>
           </localValue>
         </title>
+        <role>
+          <dimension>true</dimension>
+          <accountTypeExpression></accountTypeExpression>
+          <balanceGroupName></balanceGroupName>
+          <accountField></accountField>
+        </role>
       </fields>
       <fields xsi:type="schema:DataCompositionSchemaDataSetField">
         <dataPath>МеткаРегистрации.Дата</dataPath>
@@ -1984,6 +1868,12 @@
             </content>
           </localValue>
         </title>
+        <role>
+          <dimension>true</dimension>
+          <accountTypeExpression></accountTypeExpression>
+          <balanceGroupName></balanceGroupName>
+          <accountField></accountField>
+        </role>
       </fields>
       <fields xsi:type="schema:DataCompositionSchemaDataSetField">
         <dataPath>МеткаИзменения.Дата</dataPath>
@@ -2020,6 +1910,12 @@
             </content>
           </localValue>
         </title>
+        <role>
+          <dimension>true</dimension>
+          <accountTypeExpression></accountTypeExpression>
+          <balanceGroupName></balanceGroupName>
+          <accountField></accountField>
+        </role>
       </fields>
       <fields xsi:type="schema:DataCompositionSchemaDataSetField">
         <dataPath>МеткаИзменения.МС</dataPath>
@@ -2058,16 +1954,8 @@
         </title>
       </fields>
       <fields xsi:type="schema:DataCompositionSchemaDataSetField">
-        <dataPath>ИсходныеДанные</dataPath>
-        <field>ИсходныеДанные</field>
-      </fields>
-      <fields xsi:type="schema:DataCompositionSchemaDataSetField">
-        <dataPath>Заголовки</dataPath>
-        <field>Заголовки</field>
-      </fields>
-      <fields xsi:type="schema:DataCompositionSchemaDataSetField">
-        <dataPath>ТелоСообщения</dataPath>
-        <field>ТелоСообщения</field>
+        <dataPath>КлючМаршрута</dataPath>
+        <field>КлючМаршрута</field>
       </fields>
       <parameters>
         <name>МоментОтсчетаКомбинированнойМетки</name>
