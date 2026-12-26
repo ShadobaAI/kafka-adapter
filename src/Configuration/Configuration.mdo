@@ -107,7 +107,8 @@
   <informationRegisters>InformationRegister.кфкИсходящиеПоследниеРегистрации</informationRegisters>
   <informationRegisters>InformationRegister.кфкИсходящиеРегистрации</informationRegisters>
   <informationRegisters>InformationRegister.кфкИсходящиеРезультатыОпераций</informationRegisters>
-  <informationRegisters>InformationRegister.кфкИсходящиеСообщения</informationRegisters>
+  <informationRegisters>InformationRegister.кфкИсходящиеСообщения_v10</informationRegisters>
+  <informationRegisters>InformationRegister.кфкИсходящиеСообщения_v11</informationRegisters>
   <informationRegisters>InformationRegister.кфкПараметрыКонтроляИнтеграции</informationRegisters>
   <informationRegisters>InformationRegister.кфкПараметрыЛогирования</informationRegisters>
   <informationRegisters>InformationRegister.кфкПараметрыОчисткиХранилища</informationRegisters>

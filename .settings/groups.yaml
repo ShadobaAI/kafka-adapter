@@ -1,0 +1,30 @@
+groups:
+- children:
+  - InformationRegister.кфкИсходящиеВОчередиОтправки
+  - InformationRegister.кфкИсходящиеВОчередиСериализации
+  - InformationRegister.кфкИсходящиеВПотокахОтправки
+  - InformationRegister.кфкИсходящиеВПотокахСериализации
+  - InformationRegister.кфкИсходящиеПоследниеРегистрации
+  - InformationRegister.кфкИсходящиеРегистрации
+  - InformationRegister.кфкИсходящиеРезультатыОпераций
+  - InformationRegister.кфкИсходящиеСообщения_v10
+  description: null
+  name: v10
+  order: 0
+  path: InformationRegister
+- children:
+  - InformationRegister.кфкИсходящиеСообщения_v11
+  description: null
+  name: v11
+  order: 1
+  path: InformationRegister
+- children:
+  - InformationRegister.кфкУдалитьВходящиеСообщения
+  - InformationRegister.кфкУдалитьИсходящиеСообщения
+  - InformationRegister.кфкУдалитьОчередьПотоков
+  - InformationRegister.кфкУдалитьПозицииОпераций
+  
+  description: null
+  name: OLD
+  order: 2
+  path: InformationRegister

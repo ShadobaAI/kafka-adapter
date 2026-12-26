@@ -9,7 +9,7 @@
     <recordType typeId="cf41dd47-c2a6-4022-ab75-b4a16f5a025d" valueTypeId="3506984c-ecfe-4a55-9c03-5bde18c9b7f1"/>
     <recordManagerType typeId="45f5ae4e-c72b-45c3-b115-2ca7aca67691" valueTypeId="4c4f2f1e-7777-4ffd-9779-f2d79bb9ecfb"/>
   </producedTypes>
-  <name>кфкИсходящиеСообщения</name>
+  <name>кфкИсходящиеСообщения_v10</name>
   <synonym>
     <key>ru</key>
     <value>Исходящие сообщения (Kafka)</value>
