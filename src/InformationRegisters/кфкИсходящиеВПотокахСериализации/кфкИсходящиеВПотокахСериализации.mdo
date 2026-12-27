@@ -21,14 +21,18 @@
     <key>ru</key>
     <value>Исходящее сообщение в потоке сериализации</value>
   </recordPresentation>
-  <dimensions uuid="cee4def7-1e0f-4c36-991e-8965a4fbc9ca">
-    <name>ИдентификаторПотока</name>
+  <dimensions uuid="44ad342a-2ac1-40e6-b46d-3f552c463eb5">
+    <name>Раздел</name>
     <synonym>
       <key>ru</key>
-      <value>Идентификатор потока</value>
+      <value>Раздел</value>
     </synonym>
     <type>
-      <types>UUID</types>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>2</precision>
+        <nonNegative>true</nonNegative>
+      </numberQualifiers>
     </type>
     <minValue xsi:type="core:UndefinedValue"/>
     <maxValue xsi:type="core:UndefinedValue"/>
@@ -37,55 +41,18 @@
     <dataHistory>Use</dataHistory>
     <fillValue xsi:type="core:UndefinedValue"/>
   </dimensions>
-  <dimensions uuid="1f580e44-3273-4740-b0d5-ae82e4b3c2fb">
-    <name>МеткаРегистрации</name>
+  <dimensions uuid="0490d4c8-ee52-42c1-a181-ad84f459774e">
+    <name>КлючСобытия</name>
     <synonym>
       <key>ru</key>
-      <value>Метка регистрации</value>
-    </synonym>
-    <type>
-      <types>Number</types>
-      <numberQualifiers>
-        <precision>30</precision>
-        <nonNegative>true</nonNegative>
-      </numberQualifiers>
-    </type>
-    <minValue xsi:type="core:UndefinedValue"/>
-    <maxValue xsi:type="core:UndefinedValue"/>
-    <fullTextSearch>Use</fullTextSearch>
-    <dataHistory>Use</dataHistory>
-    <fillValue xsi:type="core:UndefinedValue"/>
-    <mainFilter>true</mainFilter>
-  </dimensions>
-  <dimensions uuid="2909c62a-ea3f-4587-b0c4-a172291cd97d">
-    <name>КлючОбъекта</name>
-    <synonym>
-      <key>ru</key>
-      <value>Ключ объекта</value>
-    </synonym>
-    <type>
-      <types>String</types>
-      <stringQualifiers>
-        <length>64</length>
-      </stringQualifiers>
-    </type>
-    <minValue xsi:type="core:UndefinedValue"/>
-    <maxValue xsi:type="core:UndefinedValue"/>
-    <fullTextSearch>Use</fullTextSearch>
-    <dataHistory>Use</dataHistory>
-    <fillValue xsi:type="core:UndefinedValue"/>
-  </dimensions>
-  <dimensions uuid="ab4369d9-07b1-4e02-8000-d8c210b966d1">
-    <name>КлючМаршрута</name>
-    <synonym>
-      <key>ru</key>
-      <value>Ключ маршрута</value>
+      <value>Ключ события</value>
     </synonym>
     <type>
       <types>UUID</types>
     </type>
     <minValue xsi:type="core:UndefinedValue"/>
     <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
     <dataHistory>Use</dataHistory>
     <fillValue xsi:type="core:UndefinedValue"/>
   </dimensions>

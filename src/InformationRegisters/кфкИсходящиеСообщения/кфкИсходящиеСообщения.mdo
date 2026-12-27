@@ -9,7 +9,7 @@
     <recordType typeId="cf41dd47-c2a6-4022-ab75-b4a16f5a025d" valueTypeId="3506984c-ecfe-4a55-9c03-5bde18c9b7f1"/>
     <recordManagerType typeId="45f5ae4e-c72b-45c3-b115-2ca7aca67691" valueTypeId="4c4f2f1e-7777-4ffd-9779-f2d79bb9ecfb"/>
   </producedTypes>
-  <name>кфкИсходящиеСообщения_v10</name>
+  <name>кфкИсходящиеСообщения</name>
   <synonym>
     <key>ru</key>
     <value>Исходящие сообщения (Kafka)</value>
@@ -69,31 +69,11 @@
     <dataHistory>Use</dataHistory>
     <fillValue xsi:type="core:UndefinedValue"/>
   </resources>
-  <dimensions uuid="59fd2650-de2b-43ce-b4d5-111668a78e51">
-    <name>МеткаРегистрации</name>
+  <attributes uuid="7b090a8e-4aa1-46d1-814c-6433a8f23b29">
+    <name>ХэшСумма</name>
     <synonym>
       <key>ru</key>
-      <value>Метка регистрации</value>
-    </synonym>
-    <type>
-      <types>Number</types>
-      <numberQualifiers>
-        <precision>30</precision>
-        <nonNegative>true</nonNegative>
-      </numberQualifiers>
-    </type>
-    <minValue xsi:type="core:UndefinedValue"/>
-    <maxValue xsi:type="core:UndefinedValue"/>
-    <fullTextSearch>Use</fullTextSearch>
-    <dataHistory>Use</dataHistory>
-    <fillValue xsi:type="core:UndefinedValue"/>
-    <mainFilter>true</mainFilter>
-  </dimensions>
-  <dimensions uuid="7825b817-2b91-42aa-9090-4c79f6c915eb">
-    <name>КлючОбъекта</name>
-    <synonym>
-      <key>ru</key>
-      <value>Ключ объекта</value>
+      <value>Хэш-сумма</value>
     </synonym>
     <type>
       <types>String</types>
@@ -106,18 +86,19 @@
     <fullTextSearch>Use</fullTextSearch>
     <dataHistory>Use</dataHistory>
     <fillValue xsi:type="core:UndefinedValue"/>
-  </dimensions>
-  <dimensions uuid="32eef93f-aaab-45eb-a846-d55ca08410c8">
-    <name>КлючМаршрута</name>
+  </attributes>
+  <dimensions uuid="719fc188-dd5b-4432-b9c3-a1736bd1704d">
+    <name>КлючСобытия</name>
     <synonym>
       <key>ru</key>
-      <value>Ключ маршрута</value>
+      <value>Ключ события</value>
     </synonym>
     <type>
       <types>UUID</types>
     </type>
     <minValue xsi:type="core:UndefinedValue"/>
     <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
     <dataHistory>Use</dataHistory>
     <fillValue xsi:type="core:UndefinedValue"/>
   </dimensions>

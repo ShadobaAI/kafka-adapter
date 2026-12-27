@@ -41,22 +41,6 @@
     <dataHistory>Use</dataHistory>
     <fillValue xsi:type="core:UndefinedValue"/>
   </resources>
-  <attributes uuid="df817096-dd76-4ee3-85a7-ece95ad824e6">
-    <name>ДатаОбновления</name>
-    <synonym>
-      <key>ru</key>
-      <value>Дата обновления</value>
-    </synonym>
-    <type>
-      <types>Date</types>
-      <dateQualifiers/>
-    </type>
-    <minValue xsi:type="core:UndefinedValue"/>
-    <maxValue xsi:type="core:UndefinedValue"/>
-    <fullTextSearch>Use</fullTextSearch>
-    <dataHistory>Use</dataHistory>
-    <fillValue xsi:type="core:UndefinedValue"/>
-  </attributes>
   <attributes uuid="3440aaea-419c-42e5-b38c-4c1ba670ffe4">
     <name>МеткаИзменения</name>
     <synonym>
