@@ -15,8 +15,6 @@
     <value>(не используется) Исходящие сообщения (Kafka)</value>
   </synonym>
   <editType>InDialog</editType>
-  <defaultRecordForm>InformationRegister.кфкУдалитьИсходящиеСообщения.Form.ФормаЗаписи</defaultRecordForm>
-  <defaultListForm>InformationRegister.кфкУдалитьИсходящиеСообщения.Form.ФормаСписка</defaultListForm>
   <dataLockControlMode>Managed</dataLockControlMode>
   <recordPresentation>
     <key>ru</key>
@@ -382,24 +380,6 @@
     <fillValue xsi:type="core:UndefinedValue"/>
     <mainFilter>true</mainFilter>
   </dimensions>
-  <forms uuid="2f6f48fa-c1d1-4378-84da-9cac395bf73f">
-    <name>ФормаСписка</name>
-    <synonym>
-      <key>ru</key>
-      <value>Форма списка</value>
-    </synonym>
-    <usePurposes>PersonalComputer</usePurposes>
-    <usePurposes>MobileDevice</usePurposes>
-  </forms>
-  <forms uuid="73a45005-3d8e-4c4b-b879-2b41fbfb5890">
-    <name>ФормаЗаписи</name>
-    <synonym>
-      <key>ru</key>
-      <value>Форма записи</value>
-    </synonym>
-    <usePurposes>PersonalComputer</usePurposes>
-    <usePurposes>MobileDevice</usePurposes>
-  </forms>
   <commands uuid="8b310fa6-f6cc-42a3-a7e1-e927d207ad16">
     <name>ИсторияВыгрузки</name>
     <synonym>

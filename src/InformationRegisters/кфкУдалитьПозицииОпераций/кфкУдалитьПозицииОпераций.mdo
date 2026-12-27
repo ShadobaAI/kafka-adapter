@@ -15,8 +15,6 @@
     <value>(не используется) Позиции операций (Kafka)</value>
   </synonym>
   <editType>InDialog</editType>
-  <defaultRecordForm>InformationRegister.кфкУдалитьПозицииОпераций.Form.ФормаЗаписи</defaultRecordForm>
-  <defaultListForm>InformationRegister.кфкУдалитьПозицииОпераций.Form.ФормаСписка</defaultListForm>
   <dataLockControlMode>Managed</dataLockControlMode>
   <recordPresentation>
     <key>ru</key>
@@ -93,27 +91,4 @@
     <fillValue xsi:type="core:UndefinedValue"/>
     <mainFilter>true</mainFilter>
   </dimensions>
-  <forms uuid="ecd6dddc-3afa-4926-9f8b-1d6e744fac44">
-    <name>ФормаСписка</name>
-    <synonym>
-      <key>ru</key>
-      <value>Форма списка</value>
-    </synonym>
-    <help>
-      <pages>
-        <lang>ru</lang>
-      </pages>
-    </help>
-    <usePurposes>PersonalComputer</usePurposes>
-    <usePurposes>MobileDevice</usePurposes>
-  </forms>
-  <forms uuid="d1a81210-76e7-4f5a-b96b-2479d95a7922">
-    <name>ФормаЗаписи</name>
-    <synonym>
-      <key>ru</key>
-      <value>Форма записи</value>
-    </synonym>
-    <usePurposes>PersonalComputer</usePurposes>
-    <usePurposes>MobileDevice</usePurposes>
-  </forms>
 </mdclass:InformationRegister>
