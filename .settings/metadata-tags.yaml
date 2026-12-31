@@ -1,12 +1,4 @@
 assignments:
-  InformationRegister.кфкИсходящиеРегистрации:
-  - v13
-  InformationRegister.кфкИсходящиеРезультатыОпераций:
-  - v13
-  InformationRegister.кфкИсходящиеСообщения:
-  - v13
-  InformationRegister.кфкХэшСуммыСообщений:
-  - v13
   InformationRegister.кфкУдалитьВходящиеСообщения:
   - v0
   InformationRegister.кфкУдалитьИсходящиеСообщения:
@@ -15,18 +7,26 @@ assignments:
   - v0
   InformationRegister.кфкУдалитьПозицииОпераций:
   - v0
-  InformationRegister.кфкИсходящиеВОчередиОтправки:
-  - v13
-  InformationRegister.кфкИсходящиеВОчередиСериализации:
-  - v13
   InformationRegister.кфкОчередьПотоков:
-  - v13
+  - v15
+  InformationRegister.кфкИсходящиеРегистрации:
+  - v15
+  InformationRegister.кфкИсходящиеСообщения:
+  - v15
+  InformationRegister.кфкИсходящиеВОчередиОтправки:
+  - v15
   InformationRegister.кфкИсходящиеПоследниеРегистрации:
-  - v13
+  - v15
+  InformationRegister.кфкИсходящиеРезультатыОпераций:
+  - v15
+  InformationRegister.кфкИсходящиеВОчередиСериализации:
+  - v15
+  InformationRegister.кфкХэшСуммыСообщений:
+  - v15
 tags:
 - color: '#3399FF'
   description: ''
   name: v0
 - color: '#3399FF'
   description: ''
-  name: v13
+  name: v15

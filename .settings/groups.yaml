@@ -9,7 +9,7 @@ groups:
   - InformationRegister.кфкОчередьПотоков
   - InformationRegister.кфкХэшСуммыСообщений
   description: null
-  name: v13
+  name: v15
   order: 0
   path: InformationRegister
 - children:

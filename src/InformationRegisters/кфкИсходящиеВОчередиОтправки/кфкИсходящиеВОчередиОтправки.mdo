@@ -54,44 +54,6 @@
     <dataHistory>Use</dataHistory>
     <fillValue xsi:type="core:UndefinedValue"/>
   </dimensions>
-  <dimensions uuid="175aa57d-5af9-4926-a2b5-bcdac43dc265">
-    <name>КлючОбъекта</name>
-    <synonym>
-      <key>ru</key>
-      <value>Ключ объекта</value>
-    </synonym>
-    <type>
-      <types>String</types>
-      <stringQualifiers>
-        <length>64</length>
-      </stringQualifiers>
-    </type>
-    <minValue xsi:type="core:UndefinedValue"/>
-    <maxValue xsi:type="core:UndefinedValue"/>
-    <fullTextSearch>Use</fullTextSearch>
-    <dataHistory>Use</dataHistory>
-    <fillValue xsi:type="core:UndefinedValue"/>
-  </dimensions>
-  <dimensions uuid="c91d7c4f-21d6-43a7-b8e6-099a05b31229">
-    <name>Раздел</name>
-    <synonym>
-      <key>ru</key>
-      <value>Раздел</value>
-    </synonym>
-    <type>
-      <types>Number</types>
-      <numberQualifiers>
-        <precision>2</precision>
-        <nonNegative>true</nonNegative>
-      </numberQualifiers>
-    </type>
-    <minValue xsi:type="core:UndefinedValue"/>
-    <maxValue xsi:type="core:UndefinedValue"/>
-    <indexing>Index</indexing>
-    <fullTextSearch>Use</fullTextSearch>
-    <dataHistory>Use</dataHistory>
-    <fillValue xsi:type="core:UndefinedValue"/>
-  </dimensions>
   <dimensions uuid="74f9bae1-399e-41f1-b9d2-d5462d65b19b">
     <name>МоментДоступностиМС</name>
     <synonym>

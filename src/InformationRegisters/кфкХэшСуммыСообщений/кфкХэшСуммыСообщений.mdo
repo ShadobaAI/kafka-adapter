@@ -74,11 +74,11 @@
     <dataHistory>Use</dataHistory>
     <fillValue xsi:type="core:UndefinedValue"/>
   </dimensions>
-  <dimensions uuid="56fcd1fe-0009-49e1-a089-64f20031b423">
-    <name>КлючОбъекта</name>
+  <dimensions uuid="ce385755-084b-4398-88a2-baeae76eec57">
+    <name>КлючСообщения</name>
     <synonym>
       <key>ru</key>
-      <value>Ключ объекта</value>
+      <value>Ключ сообщения</value>
     </synonym>
     <type>
       <types>String</types>

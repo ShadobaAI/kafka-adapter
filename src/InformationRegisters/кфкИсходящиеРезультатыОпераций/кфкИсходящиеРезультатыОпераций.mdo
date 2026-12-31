@@ -70,29 +70,6 @@
     <dataHistory>Use</dataHistory>
     <fillValue xsi:type="core:UndefinedValue"/>
   </attributes>
-  <dimensions uuid="b79f1024-14d6-4e57-b9a6-12d10a1daf5c">
-    <name>МеткаОперации</name>
-    <synonym>
-      <key>ru</key>
-      <value>Метка операции</value>
-    </synonym>
-    <type>
-      <types>Number</types>
-      <numberQualifiers>
-        <precision>30</precision>
-        <nonNegative>true</nonNegative>
-      </numberQualifiers>
-    </type>
-    <toolTip>
-      <key>ru</key>
-      <value>Последнее изменение, мс</value>
-    </toolTip>
-    <minValue xsi:type="core:UndefinedValue"/>
-    <maxValue xsi:type="core:UndefinedValue"/>
-    <fullTextSearch>Use</fullTextSearch>
-    <dataHistory>Use</dataHistory>
-    <fillValue xsi:type="core:UndefinedValue"/>
-  </dimensions>
   <dimensions uuid="faeabdb3-60ac-49e6-baca-033ed0a664d2">
     <name>МеткаРегистрации</name>
     <synonym>
@@ -126,18 +103,23 @@
     <dataHistory>Use</dataHistory>
     <fillValue xsi:type="core:UndefinedValue"/>
   </dimensions>
-  <dimensions uuid="f6f93a20-5ffd-480b-96ca-a23f8e71132b">
-    <name>КлючОбъекта</name>
+  <dimensions uuid="b79f1024-14d6-4e57-b9a6-12d10a1daf5c">
+    <name>МеткаОперации</name>
     <synonym>
       <key>ru</key>
-      <value>Ключ объекта</value>
+      <value>Метка операции</value>
     </synonym>
     <type>
-      <types>String</types>
-      <stringQualifiers>
-        <length>64</length>
-      </stringQualifiers>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>30</precision>
+        <nonNegative>true</nonNegative>
+      </numberQualifiers>
     </type>
+    <toolTip>
+      <key>ru</key>
+      <value>Последнее изменение, мс</value>
+    </toolTip>
     <minValue xsi:type="core:UndefinedValue"/>
     <maxValue xsi:type="core:UndefinedValue"/>
     <fullTextSearch>Use</fullTextSearch>

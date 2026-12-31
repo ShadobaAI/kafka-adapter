@@ -39,6 +39,7 @@
     <fullTextSearch>Use</fullTextSearch>
     <dataHistory>Use</dataHistory>
     <fillValue xsi:type="core:UndefinedValue"/>
+    <indexing>Index</indexing>
   </resources>
   <dimensions uuid="f22a23fa-a15b-471c-b7b6-a36e787b5310">
     <name>КлючМаршрута</name>
