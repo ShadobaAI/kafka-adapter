@@ -1,0 +1,32 @@
+assignments:
+  InformationRegister.кфкИсходящиеРегистрации:
+  - v13
+  InformationRegister.кфкИсходящиеРезультатыОпераций:
+  - v13
+  InformationRegister.кфкИсходящиеСообщения:
+  - v13
+  InformationRegister.кфкХэшСуммыСообщений:
+  - v13
+  InformationRegister.кфкУдалитьВходящиеСообщения:
+  - v0
+  InformationRegister.кфкУдалитьИсходящиеСообщения:
+  - v0
+  InformationRegister.кфкУдалитьОчередьПотоков:
+  - v0
+  InformationRegister.кфкУдалитьПозицииОпераций:
+  - v0
+  InformationRegister.кфкИсходящиеВОчередиОтправки:
+  - v13
+  InformationRegister.кфкИсходящиеВОчередиСериализации:
+  - v13
+  InformationRegister.кфкОчередьПотоков:
+  - v13
+  InformationRegister.кфкИсходящиеПоследниеРегистрации:
+  - v13
+tags:
+- color: '#3399FF'
+  description: ''
+  name: v0
+- color: '#3399FF'
+  description: ''
+  name: v13

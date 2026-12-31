@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:InformationRegister xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:core="http://g5.1c.ru/v8/dt/mcore" xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="0ea3c18c-db8a-4f09-a9e1-fedd8662bcb8">
+  <producedTypes>
+    <selectionType typeId="4db9b7ad-c4a2-4fb1-b83f-47d463780fef" valueTypeId="f7b904c7-d906-448c-a250-60db7a25ad53"/>
+    <listType typeId="8028bda0-3e3c-4c26-9c73-506ae95a4912" valueTypeId="5ca8a04b-fc73-4b01-969b-bed7819e18b4"/>
+    <managerType typeId="b02d20ea-90a7-45d7-8a7f-d6ce05e37c69" valueTypeId="7c31944c-c121-43a6-903c-61b5c3906a72"/>
+    <recordSetType typeId="ba395a2c-1a0f-48c0-8de4-4c4c77170169" valueTypeId="81d5ac7e-9e04-4a19-9848-6e601fc103f9"/>
+    <recordKeyType typeId="afe399c3-8b0b-4b7e-8c70-f1b671f813e1" valueTypeId="4911f552-0def-44f9-9252-dd8117bfe3b4"/>
+    <recordType typeId="24b4a16b-e96e-4c23-baa0-96adb310a692" valueTypeId="100b2e87-53f3-48c3-9c18-ee68043959dc"/>
+    <recordManagerType typeId="9e55447c-ad48-4432-b015-c6396b4d26d0" valueTypeId="8fd9af36-479c-4798-9c9e-7f472086bdd5"/>
+  </producedTypes>
+  <name>кфкИсходящиеВОчередиСериализации</name>
+  <synonym>
+    <key>ru</key>
+    <value>Исходящие сообщения в очереди сериализации (Kafka)</value>
+  </synonym>
+  <useStandardCommands>true</useStandardCommands>
+  <editType>InDialog</editType>
+  <dataLockControlMode>Managed</dataLockControlMode>
+  <recordPresentation>
+    <key>ru</key>
+    <value>Исходящее сообщение в очереди сериализации</value>
+  </recordPresentation>
+  <dimensions uuid="86cc7455-2762-4178-9920-ec6d08ce7b51">
+    <name>МеткаРегистрации</name>
+    <synonym>
+      <key>ru</key>
+      <value>Метка регистрации</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>30</precision>
+        <nonNegative>true</nonNegative>
+      </numberQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </dimensions>
+  <dimensions uuid="5406e54c-d3f7-48b1-8e30-b11e3ef3d5aa">
+    <name>КлючМаршрута</name>
+    <synonym>
+      <key>ru</key>
+      <value>Ключ маршрута</value>
+    </synonym>
+    <type>
+      <types>UUID</types>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </dimensions>
+  <dimensions uuid="08b894bd-1b90-4968-82ca-c7ccd18c013b">
+    <name>КлючОбъекта</name>
+    <synonym>
+      <key>ru</key>
+      <value>Ключ объекта</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>64</length>
+      </stringQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </dimensions>
+  <dimensions uuid="d2e51b8e-815c-4696-aef2-2048832ca6bd">
+    <name>Раздел</name>
+    <synonym>
+      <key>ru</key>
+      <value>Раздел</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>2</precision>
+        <nonNegative>true</nonNegative>
+      </numberQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <indexing>Index</indexing>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </dimensions>
+</mdclass:InformationRegister>

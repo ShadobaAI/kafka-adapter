@@ -8,9 +8,6 @@
     <userVisible>
       <common>true</common>
     </userVisible>
-    <dataPath xsi:type="form:DataPath">
-      <segments>Запись.КлючЗаписи</segments>
-    </dataPath>
     <extendedTooltip>
       <name>КлючЗаписиРасширеннаяПодсказка</name>
       <id>3</id>
@@ -26,22 +23,11 @@
       <id>2</id>
       <autoFill>true</autoFill>
     </contextMenu>
-    <type>InputField</type>
     <readOnly>true</readOnly>
     <editMode>Enter</editMode>
     <showInHeader>true</showInHeader>
     <headerHorizontalAlign>Left</headerHorizontalAlign>
     <showInFooter>true</showInFooter>
-    <extInfo xsi:type="form:InputFieldExtInfo">
-      <autoMaxWidth>true</autoMaxWidth>
-      <autoMaxHeight>true</autoMaxHeight>
-      <wrap>true</wrap>
-      <extendedEditMultipleValues>true</extendedEditMultipleValues>
-      <chooseType>true</chooseType>
-      <typeDomainEnabled>true</typeDomainEnabled>
-      <textEdit>true</textEdit>
-      <textSize>Normal</textSize>
-    </extInfo>
   </items>
   <items xsi:type="form:FormField">
     <name>ХэшСумма</name>
@@ -130,9 +116,6 @@
       <userVisible>
         <common>true</common>
       </userVisible>
-      <dataPath xsi:type="form:DataPath">
-        <segments>Запись.МеткаИзменения</segments>
-      </dataPath>
       <extendedTooltip>
         <name>МеткаИзмененияРасширеннаяПодсказка</name>
         <id>24</id>
@@ -148,20 +131,11 @@
         <id>23</id>
         <autoFill>true</autoFill>
       </contextMenu>
-      <type>InputField</type>
       <readOnly>true</readOnly>
       <editMode>Enter</editMode>
       <showInHeader>true</showInHeader>
       <headerHorizontalAlign>Left</headerHorizontalAlign>
       <showInFooter>true</showInFooter>
-      <extInfo xsi:type="form:InputFieldExtInfo">
-        <width>42</width>
-        <autoMaxHeight>true</autoMaxHeight>
-        <wrap>true</wrap>
-        <chooseType>true</chooseType>
-        <typeDomainEnabled>true</typeDomainEnabled>
-        <textEdit>true</textEdit>
-      </extInfo>
     </items>
     <items xsi:type="form:FormGroup">
       <name>ГруппаРасшифровкаМеткиИзменения</name>

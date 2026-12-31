@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:InformationRegister xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:core="http://g5.1c.ru/v8/dt/mcore" xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="55b8257f-1a9e-4e5f-8bb5-336e26ddc338">
+  <producedTypes>
+    <selectionType typeId="a9a66f2f-f11d-4816-b446-92887c56bb2e" valueTypeId="7cbc743e-5e8a-47a0-92a3-6ef37e6e213e"/>
+    <listType typeId="29752a4e-3ab8-4a40-b3c1-145e399669ae" valueTypeId="2947faeb-9bb0-4389-97a8-80b0aee77a4b"/>
+    <managerType typeId="7cc4f9e4-b7cd-45b7-a8d6-036afae702e4" valueTypeId="b6745c7a-7e6d-4613-bba0-12c543c64702"/>
+    <recordSetType typeId="4597799c-e03d-472e-8616-d9a1b65a627c" valueTypeId="d173b740-e130-4fcc-8756-b34b13ac21ae"/>
+    <recordKeyType typeId="8b3890cb-025f-4818-9de2-4abb13bbdc10" valueTypeId="17cab7d1-1547-41c1-96c8-4988219e7ff5"/>
+    <recordType typeId="7702948e-71da-4b11-9266-7854ebc00a89" valueTypeId="fee2db61-1687-4191-a974-64e3d68a1dab"/>
+    <recordManagerType typeId="4a1c40ab-7ef1-467f-84b8-9a95f90cf8cd" valueTypeId="cc81aac3-5408-4898-b1f2-3b371650040c"/>
+  </producedTypes>
+  <name>кфкОчередьПотоков</name>
+  <synonym>
+    <key>ru</key>
+    <value>Очередь потоков (Kafka)</value>
+  </synonym>
+  <editType>InDialog</editType>
+  <dataLockControlMode>Managed</dataLockControlMode>
+  <recordPresentation>
+    <key>ru</key>
+    <value>Очередь потока</value>
+  </recordPresentation>
+  <dimensions uuid="54a7f811-e7ab-4e83-9f8c-37f4f0e8e986">
+    <name>ИдентификаторПотока</name>
+    <synonym>
+      <key>ru</key>
+      <value>Идентификатор потока</value>
+    </synonym>
+    <type>
+      <types>UUID</types>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <indexing>Index</indexing>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </dimensions>
+  <dimensions uuid="fc892f1b-ca7f-474f-9442-d19b3bb50cea">
+    <name>Раздел</name>
+    <synonym>
+      <key>ru</key>
+      <value>Раздел</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>2</precision>
+        <nonNegative>true</nonNegative>
+      </numberQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </dimensions>
+  <dimensions uuid="b8d33833-5126-40ad-8e0d-3727d751429d">
+    <name>КлючМаршрута</name>
+    <synonym>
+      <key>ru</key>
+      <value>Ключ маршрута</value>
+    </synonym>
+    <type>
+      <types>UUID</types>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </dimensions>
+</mdclass:InformationRegister>

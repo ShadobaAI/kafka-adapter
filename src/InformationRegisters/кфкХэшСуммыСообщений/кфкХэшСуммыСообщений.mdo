@@ -41,11 +41,11 @@
     <dataHistory>Use</dataHistory>
     <fillValue xsi:type="core:UndefinedValue"/>
   </resources>
-  <attributes uuid="3440aaea-419c-42e5-b38c-4c1ba670ffe4">
-    <name>МеткаИзменения</name>
+  <attributes uuid="18030291-490f-4561-b42e-06f153ccb031">
+    <name>МоментАктуализацииМС</name>
     <synonym>
       <key>ru</key>
-      <value>Метка изменения</value>
+      <value>Момент актуализации МС</value>
     </synonym>
     <type>
       <types>Number</types>
@@ -54,22 +54,31 @@
         <nonNegative>true</nonNegative>
       </numberQualifiers>
     </type>
-    <toolTip>
-      <key>ru</key>
-      <value>Последнее изменение, мс</value>
-    </toolTip>
     <minValue xsi:type="core:UndefinedValue"/>
     <maxValue xsi:type="core:UndefinedValue"/>
-    <indexing>Index</indexing>
     <fullTextSearch>Use</fullTextSearch>
     <dataHistory>Use</dataHistory>
     <fillValue xsi:type="core:UndefinedValue"/>
   </attributes>
-  <dimensions uuid="434797ff-3de3-47ee-a4df-d4b2d42da03a">
-    <name>КлючЗаписи</name>
+  <dimensions uuid="977c2ffa-e7a9-4325-bc03-f295939e5901">
+    <name>КлючМаршрута</name>
     <synonym>
       <key>ru</key>
-      <value>Ключ записи</value>
+      <value>Ключ маршрута</value>
+    </synonym>
+    <type>
+      <types>UUID</types>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </dimensions>
+  <dimensions uuid="56fcd1fe-0009-49e1-a089-64f20031b423">
+    <name>КлючОбъекта</name>
+    <synonym>
+      <key>ru</key>
+      <value>Ключ объекта</value>
     </synonym>
     <type>
       <types>String</types>
@@ -82,7 +91,6 @@
     <fullTextSearch>Use</fullTextSearch>
     <dataHistory>Use</dataHistory>
     <fillValue xsi:type="core:UndefinedValue"/>
-    <mainFilter>true</mainFilter>
   </dimensions>
   <forms uuid="942f4503-ad01-40ba-aadb-5c34b7527585">
     <name>ФормаСписка</name>

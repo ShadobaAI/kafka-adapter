@@ -1,11 +1,12 @@
 groups:
 - children:
-  - InformationRegister.кфкИсходящиеВПотокахОтправки
-  - InformationRegister.кфкИсходящиеВПотокахСериализации
-  - InformationRegister.кфкИсходящиеКлючи
+  - InformationRegister.кфкИсходящиеВОчередиОтправки
+  - InformationRegister.кфкИсходящиеВОчередиСериализации
+  - InformationRegister.кфкИсходящиеПоследниеРегистрации
   - InformationRegister.кфкИсходящиеРегистрации
   - InformationRegister.кфкИсходящиеРезультатыОпераций
   - InformationRegister.кфкИсходящиеСообщения
+  - InformationRegister.кфкОчередьПотоков
   - InformationRegister.кфкХэшСуммыСообщений
   description: null
   name: v13

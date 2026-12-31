@@ -80,8 +80,6 @@
   <content>StyleItem.кфкШрифтЗаголовкаПредупреждения</content>
   <content>SessionParameter.кфкСчетчикКомбинированнойМетки</content>
   <content>CommandGroup.кфкСлужебныеРегистры</content>
-  <content>InformationRegister.кфкИсходящиеВПотокахОтправки</content>
-  <content>InformationRegister.кфкИсходящиеВПотокахСериализации</content>
   <content>InformationRegister.кфкИсходящиеРегистрации</content>
   <content>InformationRegister.кфкИсходящиеРезультатыОпераций</content>
   <content>InformationRegister.кфкИсходящиеСообщения</content>

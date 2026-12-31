@@ -69,7 +69,7 @@
     <dataHistory>Use</dataHistory>
     <fillValue xsi:type="core:UndefinedValue"/>
   </resources>
-  <attributes uuid="7b090a8e-4aa1-46d1-814c-6433a8f23b29">
+  <attributes uuid="31d79f1f-3ea6-4279-a29b-e67d7cbe6021">
     <name>ХэшСумма</name>
     <synonym>
       <key>ru</key>
@@ -87,14 +87,50 @@
     <dataHistory>Use</dataHistory>
     <fillValue xsi:type="core:UndefinedValue"/>
   </attributes>
-  <dimensions uuid="719fc188-dd5b-4432-b9c3-a1736bd1704d">
-    <name>КлючСобытия</name>
+  <dimensions uuid="59fd2650-de2b-43ce-b4d5-111668a78e51">
+    <name>МеткаРегистрации</name>
     <synonym>
       <key>ru</key>
-      <value>Ключ события</value>
+      <value>Метка регистрации</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>30</precision>
+        <nonNegative>true</nonNegative>
+      </numberQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </dimensions>
+  <dimensions uuid="32eef93f-aaab-45eb-a846-d55ca08410c8">
+    <name>КлючМаршрута</name>
+    <synonym>
+      <key>ru</key>
+      <value>Ключ маршрута</value>
     </synonym>
     <type>
       <types>UUID</types>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </dimensions>
+  <dimensions uuid="7825b817-2b91-42aa-9090-4c79f6c915eb">
+    <name>КлючОбъекта</name>
+    <synonym>
+      <key>ru</key>
+      <value>Ключ объекта</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>64</length>
+      </stringQualifiers>
     </type>
     <minValue xsi:type="core:UndefinedValue"/>
     <maxValue xsi:type="core:UndefinedValue"/>
