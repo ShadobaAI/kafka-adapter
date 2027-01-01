@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<aindex:AdditionalIndexes xmlns:aindex="http://g5.1c.ru/v8/dt/md/aindex">
+  <indexes>
+    <id>3261138a-8cae-41a7-8e29-0385742d832d</id>
+    <name>ЧтениеОчереди</name>
+    <table>InformationRegister.кфкВходящиеСообщения</table>
+    <indexedFields>
+      <path>МеткаИзменения</path>
+    </indexedFields>
+    <additionalFields>
+      <path>КлючЗаписи</path>
+    </additionalFields>
+    <additionalFields>
+      <path>МеткаЗагрузки</path>
+    </additionalFields>
+    <additionalFields>
+      <path>Статус</path>
+    </additionalFields>
+    <additionalFields>
+      <path>Консьюмер</path>
+    </additionalFields>
+  </indexes>
+  <indexes>
+    <id>814e46d4-1ba8-4a8f-9ae2-6590b11b157d</id>
+    <name>КоличествоЗагруженных</name>
+    <table>InformationRegister.кфкВходящиеСообщения</table>
+    <indexedFields>
+      <path>МеткаЗагрузки</path>
+    </indexedFields>
+    <additionalFields>
+      <path>Консьюмер</path>
+    </additionalFields>
+  </indexes>
+</aindex:AdditionalIndexes>

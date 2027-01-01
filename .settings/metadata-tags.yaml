@@ -23,6 +23,12 @@ assignments:
   - v15
   InformationRegister.кфкХэшСуммыСообщений:
   - v15
+  InformationRegister.кфкВходящиеСообщения:
+  - v15
+  InformationRegister.кфкВходящиеВОчередиДесериализации:
+  - v15
+  InformationRegister.кфкВходящиеРезультатыОпераций:
+  - v15
 tags:
 - color: '#3399FF'
   description: ''
