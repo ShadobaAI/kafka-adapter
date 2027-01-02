@@ -91,4 +91,6 @@
   <content>InformationRegister.кфкИсходящиеПоследниеРегистрации</content>
   <content>InformationRegister.кфкОчередьЛогирования</content>
   <content>InformationRegister.кфкОчередьПотоков</content>
+  <content>InformationRegister.кфкВходящиеАрхивныеСообщения</content>
+  <content>InformationRegister.кфкИсходящиеАрхивныеСообщения</content>
 </mdclass:Subsystem>

@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:InformationRegister xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:core="http://g5.1c.ru/v8/dt/mcore" xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="c31fd8bf-ec92-4920-b375-0ec5d4be5cf2">
+  <producedTypes>
+    <selectionType typeId="b92e5421-31d0-4e89-9b2b-83080df7dd1b" valueTypeId="84d97b47-73ea-431a-b9bd-a1ceef9f4931"/>
+    <listType typeId="0649a877-a334-4816-beaa-88b07695eb7b" valueTypeId="79aa5f1a-a805-43c4-ad5c-0e9d9fdd520b"/>
+    <managerType typeId="9cf5bac8-1193-4822-b90b-f44bf5a81c88" valueTypeId="ae9d2a28-ef63-4d03-80ed-ede643671a73"/>
+    <recordSetType typeId="a622d563-082f-4c05-8684-f2baaf2e9019" valueTypeId="abbda49c-37b8-4f7e-968f-2450b5b4c457"/>
+    <recordKeyType typeId="afe381a3-3b01-449e-bc1c-e6241a0aa716" valueTypeId="123e9e9e-2553-4755-9489-e4192aacf364"/>
+    <recordType typeId="b3ae14b5-fad5-48ce-a37b-3ef1bcecaaac" valueTypeId="1592d63b-568b-4222-9e49-405e529fd542"/>
+    <recordManagerType typeId="b9253554-4919-4998-8f73-ed3bd6dcda84" valueTypeId="84a06708-e176-4201-b5b5-3e19b6b810a4"/>
+  </producedTypes>
+  <name>кфкИсходящиеАрхивныеСообщения</name>
+  <synonym>
+    <key>ru</key>
+    <value>Архив исходящих сообщений (Kafka)</value>
+  </synonym>
+  <useStandardCommands>true</useStandardCommands>
+  <editType>InDialog</editType>
+  <dataLockControlMode>Managed</dataLockControlMode>
+  <recordPresentation>
+    <key>ru</key>
+    <value>Архивное исходящее сообщение</value>
+  </recordPresentation>
+  <resources uuid="522aae56-7763-4edf-ae80-0d6cc81ac49d">
+    <name>КлючОбъекта</name>
+    <synonym>
+      <key>ru</key>
+      <value>Ключ объекта</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>64</length>
+      </stringQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </resources>
+  <resources uuid="ec9bc270-e0c3-4c43-b3d7-5ac28625d46b">
+    <name>ТелоСообщения</name>
+    <synonym>
+      <key>ru</key>
+      <value>Тело сообщения</value>
+    </synonym>
+    <type>
+      <types>ValueStorage</types>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </resources>
+  <resources uuid="a360c8f3-5fec-4c46-b28d-29c1ea5b87b6">
+    <name>МоментСериализацииМС</name>
+    <synonym>
+      <key>ru</key>
+      <value>Момент сериализации (мс)</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>14</precision>
+        <nonNegative>true</nonNegative>
+      </numberQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </resources>
+  <resources uuid="c8bf3a74-efb5-4cee-b462-d2a91066cfdf">
+    <name>МоментОтправкиМС</name>
+    <synonym>
+      <key>ru</key>
+      <value>Момент отправки (мс)</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>14</precision>
+        <nonNegative>true</nonNegative>
+      </numberQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </resources>
+  <resources uuid="4888e270-3177-4f96-8b80-722247b14b94">
+    <name>Статус</name>
+    <synonym>
+      <key>ru</key>
+      <value>Статус</value>
+    </synonym>
+    <type>
+      <types>EnumRef.кфкСтатусыСообщений</types>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </resources>
+  <resources uuid="bc372a54-1a06-4d8e-bc57-138c87a8bc48">
+    <name>ТекстЖурнала</name>
+    <synonym>
+      <key>ru</key>
+      <value>Текст журнала</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers/>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </resources>
+  <dimensions uuid="c76c3cb1-97bb-4632-9623-9e4129d7a15b">
+    <name>МеткаРегистрации</name>
+    <synonym>
+      <key>ru</key>
+      <value>Метка регистрации</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>30</precision>
+        <nonNegative>true</nonNegative>
+      </numberQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </dimensions>
+  <dimensions uuid="fa768093-f850-4f43-a833-0b0953bda2eb">
+    <name>КлючМаршрута</name>
+    <synonym>
+      <key>ru</key>
+      <value>Ключ маршрута</value>
+    </synonym>
+    <type>
+      <types>UUID</types>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </dimensions>
+</mdclass:InformationRegister>

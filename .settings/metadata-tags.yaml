@@ -31,6 +31,10 @@ assignments:
   - v15
   InformationRegister.кфкОчередьЛогирования:
   - v15
+  InformationRegister.кфкВходящиеАрхивныеСообщения:
+  - v15
+  InformationRegister.кфкИсходящиеАрхивныеСообщения:
+  - v15
 tags:
 - color: '#3399FF'
   description: ''

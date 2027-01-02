@@ -1,8 +1,10 @@
 groups:
 - children:
+  - InformationRegister.кфкВходящиеАрхивныеСообщения
   - InformationRegister.кфкВходящиеВОчередиДесериализации
   - InformationRegister.кфкВходящиеРезультатыОпераций
   - InformationRegister.кфкВходящиеСообщения
+  - InformationRegister.кфкИсходящиеАрхивныеСообщения
   - InformationRegister.кфкИсходящиеВОчередиОтправки
   - InformationRegister.кфкИсходящиеВОчередиСериализации
   - InformationRegister.кфкИсходящиеПоследниеРегистрации
