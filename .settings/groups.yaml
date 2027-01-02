@@ -9,6 +9,7 @@ groups:
   - InformationRegister.кфкИсходящиеРегистрации
   - InformationRegister.кфкИсходящиеРезультатыОпераций
   - InformationRegister.кфкИсходящиеСообщения
+  - InformationRegister.кфкОчередьЛогирования
   - InformationRegister.кфкОчередьПотоков
   - InformationRegister.кфкХэшСуммыСообщений
   description: null

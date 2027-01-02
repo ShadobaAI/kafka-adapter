@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:InformationRegister xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:core="http://g5.1c.ru/v8/dt/mcore" xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="97dfa539-ca4a-4104-8bd2-75f087b18c00">
+  <producedTypes>
+    <selectionType typeId="81d832dc-ea37-490f-82a2-a81bfea4a4b1" valueTypeId="ea74fcb6-8635-41d1-a262-3af8af4bbc6a"/>
+    <listType typeId="231cc310-3c02-4e6b-9b4d-dc46de85f281" valueTypeId="039c095a-2c4a-44f5-8637-b836ccc015ec"/>
+    <managerType typeId="a2ea20dd-45e6-432c-9067-53dca96ea071" valueTypeId="45181ee9-2142-4b27-8974-b301884af7ac"/>
+    <recordSetType typeId="777e79ff-0494-473e-9504-c9bc79bd57e4" valueTypeId="f7fd873c-f7a2-48c7-b2ff-71f1c4c6545b"/>
+    <recordKeyType typeId="607c8223-7555-4b85-8174-408788997d18" valueTypeId="02c23aad-9089-46fd-9a9e-46072a302afb"/>
+    <recordType typeId="85d9c68a-72bf-44bc-9bcc-0fc493e39147" valueTypeId="cc25e6be-1e08-4ff5-a1bc-8d5df3db5a33"/>
+    <recordManagerType typeId="d0fa76f5-418b-4cf6-89e3-4189633b5e1e" valueTypeId="fb11b7b9-6a27-4029-bd1a-ec8d0a330cff"/>
+  </producedTypes>
+  <name>кфкОчередьЛогирования</name>
+  <synonym>
+    <key>ru</key>
+    <value>Очередь логирования (Kafka)</value>
+  </synonym>
+  <useStandardCommands>true</useStandardCommands>
+  <editType>InDialog</editType>
+  <dataLockControlMode>Managed</dataLockControlMode>
+  <recordPresentation>
+    <key>ru</key>
+    <value>Запись логирования</value>
+  </recordPresentation>
+  <resources uuid="c1ac1f1e-794d-49b8-8f74-efdd53796721">
+    <name>Данные</name>
+    <synonym>
+      <key>ru</key>
+      <value>Данные</value>
+    </synonym>
+    <type>
+      <types>ValueStorage</types>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </resources>
+  <attributes uuid="4e926420-c23c-46e7-97be-5c1e2d3fc9f0">
+    <name>Раздел</name>
+    <synonym>
+      <key>ru</key>
+      <value>Раздел</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>150</length>
+      </stringQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:StringValue"/>
+  </attributes>
+  <attributes uuid="de0f8713-f1b5-43da-953d-8be9fd9bdd18">
+    <name>Размер</name>
+    <synonym>
+      <key>ru</key>
+      <value>Размер, байт</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>15</precision>
+        <nonNegative>true</nonNegative>
+      </numberQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </attributes>
+  <dimensions uuid="a2b127e7-00b1-4eb8-b79f-912c25150272">
+    <name>Метка</name>
+    <synonym>
+      <key>ru</key>
+      <value>Метка</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>30</precision>
+        <nonNegative>true</nonNegative>
+      </numberQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </dimensions>
+</mdclass:InformationRegister>

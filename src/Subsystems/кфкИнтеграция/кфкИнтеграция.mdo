@@ -83,4 +83,12 @@
   <content>InformationRegister.кфкИсходящиеРегистрации</content>
   <content>InformationRegister.кфкИсходящиеРезультатыОпераций</content>
   <content>InformationRegister.кфкИсходящиеСообщения</content>
+  <content>InformationRegister.кфкВходящиеВОчередиДесериализации</content>
+  <content>InformationRegister.кфкВходящиеРезультатыОпераций</content>
+  <content>InformationRegister.кфкВходящиеСообщения</content>
+  <content>InformationRegister.кфкИсходящиеВОчередиОтправки</content>
+  <content>InformationRegister.кфкИсходящиеВОчередиСериализации</content>
+  <content>InformationRegister.кфкИсходящиеПоследниеРегистрации</content>
+  <content>InformationRegister.кфкОчередьЛогирования</content>
+  <content>InformationRegister.кфкОчередьПотоков</content>
 </mdclass:Subsystem>

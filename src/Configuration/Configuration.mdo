@@ -109,6 +109,7 @@
   <informationRegisters>InformationRegister.кфкИсходящиеРегистрации</informationRegisters>
   <informationRegisters>InformationRegister.кфкИсходящиеРезультатыОпераций</informationRegisters>
   <informationRegisters>InformationRegister.кфкИсходящиеСообщения</informationRegisters>
+  <informationRegisters>InformationRegister.кфкОчередьЛогирования</informationRegisters>
   <informationRegisters>InformationRegister.кфкОчередьПотоков</informationRegisters>
   <informationRegisters>InformationRegister.кфкПараметрыКонтроляИнтеграции</informationRegisters>
   <informationRegisters>InformationRegister.кфкПараметрыЛогирования</informationRegisters>

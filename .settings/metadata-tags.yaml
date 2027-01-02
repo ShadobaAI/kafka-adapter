@@ -29,6 +29,8 @@ assignments:
   - v15
   InformationRegister.кфкВходящиеРезультатыОпераций:
   - v15
+  InformationRegister.кфкОчередьЛогирования:
+  - v15
 tags:
 - color: '#3399FF'
   description: ''
