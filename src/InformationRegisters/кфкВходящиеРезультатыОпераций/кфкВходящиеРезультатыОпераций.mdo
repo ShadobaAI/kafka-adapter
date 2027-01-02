@@ -51,16 +51,54 @@
     <dataHistory>Use</dataHistory>
     <fillValue xsi:type="core:UndefinedValue"/>
   </resources>
-  <attributes uuid="0971dfbb-2c84-46aa-934b-c35f91c763eb">
-    <name>ДлительностьМС</name>
+  <attributes uuid="84776482-6f24-40ac-bff4-a20f3e1bc7bb">
+    <name>МоментДесериализацииМС</name>
     <synonym>
       <key>ru</key>
-      <value>Длительность (мс)</value>
+      <value>Момент десериализации (мс)</value>
     </synonym>
     <type>
       <types>Number</types>
       <numberQualifiers>
-        <precision>15</precision>
+        <precision>14</precision>
+        <nonNegative>true</nonNegative>
+      </numberQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </attributes>
+  <attributes uuid="8be13c47-4fe8-4f90-8cc2-ab6099c661dd">
+    <name>ДлительностьДесериализацииМС</name>
+    <synonym>
+      <key>ru</key>
+      <value>Длительность десериализации (мс)</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>6</precision>
+        <nonNegative>true</nonNegative>
+      </numberQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </attributes>
+  <attributes uuid="f8298cee-4349-43c9-8417-6264a30ed2c2">
+    <name>КоличествоДесериализаций</name>
+    <synonym>
+      <key>ru</key>
+      <value>Количество десериализаций</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>3</precision>
         <nonNegative>true</nonNegative>
       </numberQualifiers>
     </type>
@@ -100,29 +138,6 @@
     </type>
     <minValue xsi:type="core:UndefinedValue"/>
     <maxValue xsi:type="core:UndefinedValue"/>
-    <dataHistory>Use</dataHistory>
-    <fillValue xsi:type="core:UndefinedValue"/>
-  </dimensions>
-  <dimensions uuid="7faef1d7-122f-4121-b6a3-d2290fae7d44">
-    <name>МеткаОперации</name>
-    <synonym>
-      <key>ru</key>
-      <value>Метка операции</value>
-    </synonym>
-    <type>
-      <types>Number</types>
-      <numberQualifiers>
-        <precision>30</precision>
-        <nonNegative>true</nonNegative>
-      </numberQualifiers>
-    </type>
-    <toolTip>
-      <key>ru</key>
-      <value>Последнее изменение, мс</value>
-    </toolTip>
-    <minValue xsi:type="core:UndefinedValue"/>
-    <maxValue xsi:type="core:UndefinedValue"/>
-    <fullTextSearch>Use</fullTextSearch>
     <dataHistory>Use</dataHistory>
     <fillValue xsi:type="core:UndefinedValue"/>
   </dimensions>

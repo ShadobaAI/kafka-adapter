@@ -50,7 +50,7 @@
     <type>
       <types>Number</types>
       <numberQualifiers>
-        <precision>30</precision>
+        <precision>14</precision>
         <nonNegative>true</nonNegative>
       </numberQualifiers>
     </type>
